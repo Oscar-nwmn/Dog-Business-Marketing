@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws & Co — example site by Groomhaus</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  /* Warmer, softer read for a consumer-facing demo — same system, different mood */
+  body{ --ink:#1B1B1B; }
+  .hero-demo{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
+  @media (max-width:880px){ .hero-demo{ grid-template-columns:1fr; } }
+  .photo-pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .photo-pair figure{ margin:0; }
+  .photo-pair figcaption{ font-size:0.82rem; text-align:center; margin-top:6px; color:#3a3a3a; }
+  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px; }
+  @media (max-width:760px){ .gallery{ grid-template-columns:1fr 1fr; } }
+  .reviews{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:30px; }
+  @media (max-width:760px){ .reviews{ grid-template-columns:1fr; } }
+  .review-card{ border-top:2px solid var(--ink); padding-top:16px; }
+  .review-quote{ font-size:1.05rem; }
+  .review-name{ margin-top:12px; font-size:0.9rem; color:#3a3a3a; }
+  .note{ display:none; margin-top:12px; font-size:0.9rem; color:var(--teal); font-weight:600; }
+  .note.show{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  This is an example site built by <strong>Groomhaus</strong> — Paws &amp; Co is not a real business.
+  <a href="../index.html">Back to Groomhaus ↩</a>
+</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="13" fill="none" stroke="#1B1B1B" stroke-width="2"/>
+        <path d="M14 6 L19 16 H9 Z" fill="#E8A33D"/>
+      </svg>
+      Paws &amp; Co
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a class="btn btn-solid nav-cta" id="bookBtnNav" href="#book">Book now</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section>
+    <div class="wrap hero-demo" style="padding-top:0;padding-bottom:0;">
+      <div>
+        <h1>Melbourne's mobile dog groomers, booked online.</h1>
+        <p class="lede" style="margin-top:20px;">
+          We come to you. Wash, tidy, full groom or a puppy's first visit — book a slot in under a minute,
+          and we'll text you the moment your dog's ready to come home.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#book" id="bookBtnHero">Book a groom</a>
+          <a class="btn btn-ghost" href="#gallery">See the gallery</a>
+        </div>
+      </div>
+      <div>
+        <div class="photo-pair">
+          <figure>
+            <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#D9D2C2"/>
+              <circle cx="80" cy="95" r="42" fill="#8a8370"/>
+              <circle cx="60" cy="68" r="14" fill="#8a8370"/>
+              <circle cx="100" cy="68" r="14" fill="#8a8370"/>
+            </svg>
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#F5F1E7"/>
+              <circle cx="80" cy="95" r="42" fill="#E8A33D"/>
+              <circle cx="60" cy="68" r="14" fill="#E8A33D"/>
+              <circle cx="100" cy="68" r="14" fill="#E8A33D"/>
+              <circle cx="80" cy="95" r="42" fill="none" stroke="#1B1B1B" stroke-width="2"/>
+            </svg>
+            <figcaption>After</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="ledger-name">Wash &amp; tidy</div>
+          <ul class="ledger-items"><li>Bath, blow-dry, brush-out, nail trim</li></ul>
+          <div class="ledger-price">$55</div>
+        </div>
+        <div class="ledger-row featured">
+          <div class="ledger-name">Full groom</div>
+          <ul class="ledger-items"><li>Everything in Wash &amp; tidy, plus a full breed-standard clip</li></ul>
+          <div class="ledger-price">$95</div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-name">Puppy's first groom</div>
+          <ul class="ledger-items"><li>A slow, gentle introduction — no clippers on the first visit</li></ul>
+          <div class="ledger-price">$45</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Recent grooms</h2>
+      <p class="lede" style="margin-top:14px;">Every client gets a photo like this texted to them the moment their dog's ready.</p>
+      <div class="gallery">
+        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#2B4C43"/><circle cx="80" cy="90" r="44" fill="#F5F1E7"/><circle cx="58" cy="60" r="15" fill="#F5F1E7"/><circle cx="102" cy="60" r="15" fill="#F5F1E7"/></svg>
+        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#C8492A"/><circle cx="80" cy="90" r="44" fill="#F5F1E7"/><circle cx="58" cy="60" r="15" fill="#F5F1E7"/><circle cx="102" cy="60" r="15" fill="#F5F1E7"/></svg>
+        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#E8A33D"/><circle cx="80" cy="90" r="44" fill="#1B1B1B"/><circle cx="58" cy="60" r="15" fill="#1B1B1B"/><circle cx="102" cy="60" r="15" fill="#1B1B1B"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2>What dog owners say</h2>
+      <p class="lede" style="margin-top:14px;">Illustrative reviews for this example site.</p>
+      <div class="reviews">
+        <div class="review-card">
+          <p class="review-quote">"Booked in two minutes on my phone and got a photo the second she was done. Didn't expect that."</p>
+          <p class="review-name">— example review, Brunswick</p>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">"The text reminder came right when Milo was due again. I didn't have to think about it at all."</p>
+          <p class="review-name">— example review, Northcote</p>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">"First groom for our puppy and they were so patient with him. Already booked the next one."</p>
+          <p class="review-name">— example review, Thornbury</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="book">
+    <div class="wrap" style="text-align:center;">
+      <h2 style="max-width:none;">Book your dog's next groom</h2>
+      <p class="lede" style="margin:16px auto 0;text-align:center;">Pick a time that suits you — we'll confirm by text.</p>
+      <div style="margin-top:28px;">
+        <button class="btn btn-solid" id="demoBookBtn" type="button">Choose a time</button>
+      </div>
+      <p class="note" id="demoNote">This is a demo — booking isn't live here. On a real Paws &amp; Co site, this opens the booking calendar.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Paws &amp; Co — example built by Groomhaus.</div>
+    <div><a href="../index.html">groomhaus.com.au</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('demoBookBtn').addEventListener('click', function(){
+    document.getElementById('demoNote').classList.add('show');
+  });
+</script>
+</body>
+</html>
