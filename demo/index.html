@@ -3,112 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paws & Co — example site by Groomhaus</title>
+<title>Paws &amp; Co Grooming | Example site by Groomhaus</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../assets/css/style.css">
-<style>
-  /* Warmer, softer read for a consumer-facing demo — same system, different mood */
-  body{ --ink:#17222B; }
-  .hero-demo{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
-  @media (max-width:880px){ .hero-demo{ grid-template-columns:1fr; } }
-  .photo-pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .photo-pair figure{ margin:0; }
-  .photo-pair figcaption{ font-size:0.82rem; text-align:center; margin-top:6px; color:#3a3a3a; }
-  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px; }
-  @media (max-width:760px){ .gallery{ grid-template-columns:1fr 1fr; } }
-  .reviews{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:30px; }
-  @media (max-width:760px){ .reviews{ grid-template-columns:1fr; } }
-  .review-card{ border-top:2px solid var(--ink); padding-top:16px; }
-  .review-quote{ font-size:1.05rem; }
-  .review-name{ margin-top:12px; font-size:0.9rem; color:#3a3a3a; }
-  .note{ display:none; margin-top:12px; font-size:0.9rem; color:var(--teal); font-weight:600; }
-  .note.show{ display:block; }
-</style>
+<meta name="theme-color" content="#EEF2F3">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="demo.css">
 </head>
 <body>
 
-<div class="demo-banner">
-  This is an example site built by <strong>Groomhaus</strong> — Paws &amp; Co is not a real business.
-  <a href="../index.html">Back to Groomhaus ↩</a>
-</div>
+<div class="example-bar">This is an example site built by Groomhaus. Paws &amp; Co is not a real salon, and no booking or text is actually sent. <a href="../features/">Back to the tour</a></div>
 
-<nav class="nav">
+<nav class="pc-nav" id="pcNav">
   <div class="wrap">
-    <a href="#top" class="brand">
-      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
-        <circle cx="14" cy="14" r="13" fill="none" stroke="#17222B" stroke-width="2"/>
-        <path d="M14 6 L19 16 H9 Z" fill="#FFC94A"/>
-      </svg>
-      Paws &amp; Co
-    </a>
-    <ul class="nav-links">
+    <a href="#top" class="pc-logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5S15.9 20 12 20s-7-2.9-7-6.5z" fill="#1F2B33"/><circle cx="6.5" cy="6.5" r="2.2" fill="#1F2B33"/><circle cx="17.5" cy="6.5" r="2.2" fill="#1F2B33"/><circle cx="10" cy="4" r="1.8" fill="#1F2B33"/><circle cx="14" cy="4" r="1.8" fill="#1F2B33"/></svg></i>Paws &amp; Co</a>
+    <ul class="pc-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
     </ul>
-    <a class="btn btn-solid nav-cta" id="bookBtnNav" href="#book">Book now</a>
+    <a class="btn btn-primary" href="#book" style="padding:12px 20px;font-size:.94rem">Book a groom</a>
   </div>
 </nav>
 
 <main id="top">
-
-  <section>
-    <div class="wrap hero-demo" style="padding-top:0;padding-bottom:0;">
+  <section class="pc-hero">
+    <div class="wrap pc-hero-grid">
       <div>
-        <h1>Melbourne's mobile dog groomers, booked online.</h1>
-        <p class="lede" style="margin-top:20px;">
-          We come to you. Wash, tidy, full groom or a puppy's first visit — book a slot in under a minute,
-          and we'll text you the moment your dog's ready to come home.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#book" id="bookBtnHero">Book a groom</a>
-          <a class="btn btn-ghost" href="#gallery">See the gallery</a>
+        <h1 class="reveal">Gentle grooming for much loved dogs.</h1>
+        <p class="lede reveal d1">Calm, unhurried grooms, one dog at a time. Book online in a minute and we'll text you a photo the moment your dog is ready to come home.</p>
+        <div class="pc-hero-actions reveal d2">
+          <a class="btn btn-primary" href="#book">Book a groom</a>
+          <a class="btn btn-soft" href="#services">See services and prices</a>
+        </div>
+        <div class="pc-rating reveal d2">
+          <span class="faces">
+            <img src="https://images.unsplash.com/photo-1663108903748-590d5fa4b2d1?auto=format&fit=crop&w=120&q=70" alt="">
+            <img src="https://images.unsplash.com/photo-1760596687383-887f0eeae71b?auto=format&fit=crop&w=120&q=70" alt="">
+            <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=120&q=70" alt="">
+          </span>
+          <span><span class="pc-stars">★★★★★</span> 4.9 from 126 Google reviews</span>
         </div>
       </div>
-      <div>
-        <div class="photo-pair">
-          <figure>
-            <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#D9D2C2"/>
-              <circle cx="80" cy="95" r="42" fill="#9C8B6E"/>
-              <circle cx="60" cy="68" r="14" fill="#9C8B6E"/>
-              <circle cx="100" cy="68" r="14" fill="#9C8B6E"/>
-            </svg>
-            <figcaption>Before</figcaption>
-          </figure>
-          <figure>
-            <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#F5F1E7"/>
-              <circle cx="80" cy="95" r="42" fill="#FFC94A"/>
-              <circle cx="60" cy="68" r="14" fill="#FFC94A"/>
-              <circle cx="100" cy="68" r="14" fill="#FFC94A"/>
-              <circle cx="80" cy="95" r="42" fill="none" stroke="#17222B" stroke-width="2"/>
-            </svg>
-            <figcaption>After</figcaption>
-          </figure>
-        </div>
+      <div class="pc-hero-photo reveal d1">
+        <img src="https://images.unsplash.com/photo-1594592237655-9f7e51330b93?auto=format&fit=crop&w=1100&q=80" alt="A golden retriever with a glossy freshly groomed coat">
+        <div class="pc-next"><span class="live"></span><div><b id="nextFree">Next free: tomorrow, 10:30am</b><span class="tiny">Book online, any time</span></div></div>
       </div>
     </div>
   </section>
 
-  <hr class="section-rule">
+  <section style="padding-top:0">
+    <div class="wrap promises">
+      <div class="promise reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12.5" rx="3" stroke="#3F6A7A" stroke-width="1.8"/><circle cx="12" cy="13.2" r="3.2" stroke="#3F6A7A" stroke-width="1.8"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7" stroke="#3F6A7A" stroke-width="1.8"/></svg></div>
+        <h3>A photo when they're ready</h3>
+        <p>No waiting by the phone. You'll get a picture and a text the minute your dog is finished.</p>
+      </div>
+      <div class="promise reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#3F6A7A" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#3F6A7A" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Reminded right on time</h3>
+        <p>We'll text you when your dog's coat is due for a tidy, based on their breed. Rebook in one tap.</p>
+      </div>
+      <div class="promise reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="#3F6A7A" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Calm, one dog at a time</h3>
+        <p>No crates full of barking dogs. Just a quiet room, gentle hands and plenty of treats.</p>
+      </div>
+    </div>
+  </section>
 
-  <section id="services">
+  <section id="services" style="padding-top:20px">
     <div class="wrap">
-      <h2>Services</h2>
-      <div class="ledger">
-        <div class="ledger-row">
-          <div class="ledger-name">Wash &amp; tidy</div>
-          <ul class="ledger-items"><li>Bath, blow-dry, brush-out, nail trim</li></ul>
-          <div class="ledger-price">$55</div>
+      <div class="svc-head">
+        <div>
+          <h2 class="reveal">Services and prices</h2>
+          <p class="lede reveal d1" style="margin-top:14px">Prices for small to medium dogs. Large breeds and heavy coats may take a little longer.</p>
         </div>
-        <div class="ledger-row featured">
-          <div class="ledger-name">Full groom</div>
-          <ul class="ledger-items"><li>Everything in Wash &amp; tidy, plus a full breed-standard clip</li></ul>
-          <div class="ledger-price">$95</div>
+      </div>
+      <div class="services">
+        <article class="svc reveal">
+          <div class="svc-img"><img src="https://images.unsplash.com/photo-1663108903748-590d5fa4b2d1?auto=format&fit=crop&w=800&q=75" alt="A small white dog in a red bandana"></div>
+          <div class="svc-body">
+            <div class="svc-top"><h3>Wash &amp; tidy</h3><span class="svc-price">$65</span></div>
+            <div class="svc-time">About 1 hour</div>
+            <p>Bath, blow dry, brush out, nails, ears, and a tidy around the face and feet.</p>
+            <button class="btn btn-soft" data-book="wash">Book this</button>
+          </div>
+        </article>
+        <article class="svc reveal d1">
+          <div class="svc-img"><img src="https://images.unsplash.com/photo-1789846958599-f9a52b76f0da?auto=format&fit=crop&w=800&q=75" alt="A white poodle with bows in its ears"></div>
+          <div class="svc-body">
+            <div class="svc-top"><h3>Full groom</h3><span class="svc-price">$95</span></div>
+            <div class="svc-time">About 2 hours</div>
+            <p>Everything in the wash, plus a full haircut in the style you choose. Our most popular.</p>
+            <button class="btn btn-primary" data-book="full">Book this</button>
+          </div>
+        </article>
+        <article class="svc reveal d2">
+          <div class="svc-img"><img src="https://images.unsplash.com/photo-1760596687383-887f0eeae71b?auto=format&fit=crop&w=800&q=75" alt="A happy corgi puppy"></div>
+          <div class="svc-body">
+            <div class="svc-top"><h3>Puppy intro</h3><span class="svc-price">$50</span></div>
+            <div class="svc-time">About 45 minutes</div>
+            <p>A slow, gentle first visit to get puppies used to the sounds, the table and the dryer.</p>
+            <button class="btn btn-soft" data-book="puppy">Book this</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="book-section">
+    <div class="wrap">
+      <h2 class="reveal">Book a groom</h2>
+      <p class="lede reveal d1" style="margin-top:14px">Four quick steps. Your confirmation text arrives the second you finish.</p>
+
+      <div class="book-grid">
+        <div class="booker reveal" id="booker">
+          <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+          <!-- step 1 -->
+          <div class="step active" data-step="1">
+            <div class="step-label">Step 1 of 4</div>
+            <div class="step-title">What would you like?</div>
+            <div class="step-body">
+              <div class="opt-grid" id="optService">
+                <button class="opt" data-id="wash" data-name="Wash &amp; Tidy" data-price="65" data-mins="60"><b>Wash &amp; tidy</b><span>$65, about 1 hour</span></button>
+                <button class="opt" data-id="full" data-name="Full Groom" data-price="95" data-mins="120"><b>Full groom</b><span>$95, about 2 hours</span></button>
+                <button class="opt" data-id="puppy" data-name="Puppy Intro" data-price="50" data-mins="45"><b>Puppy intro</b><span>$50, about 45 min</span></button>
+              </div>
+              <div style="margin-top:22px">
+                <div class="step-label" style="color:var(--ink-2)">Add ons</div>
+                <div class="opt-grid" id="optAddons" style="margin-top:10px">
+                  <button class="opt" data-name="Nail grind" data-price="15"><b>Nail grind</b><span>+$15</span></button>
+                  <button class="opt" data-name="Teeth clean" data-price="20"><b>Teeth clean</b><span>+$20</span></button>
+                  <button class="opt" data-name="De-shed treatment" data-price="25"><b>De-shed treatment</b><span>+$25</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="step-nav"><span></span><button class="btn btn-primary" data-next disabled>Continue</button></div>
+          </div>
+
+          <!-- step 2 -->
+          <div class="step" data-step="2">
+            <div class="step-label">Step 2 of 4</div>
+            <div class="step-title">Tell us about your dog</div>
+            <div class="step-body form-grid">
+              <div class="field">
+                <label for="dogName">Dog's name</label>
+                <input class="input" id="dogName" placeholder="Bella" maxlength="20" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="dogBreed">Breed</label>
+                <select class="input" id="dogBreed">
+                  <option value="">Choose a breed</option>
+                  <option data-w="6">Cavoodle</option>
+                  <option data-w="5">Poodle (toy or mini)</option>
+                  <option data-w="6">Groodle or Labradoodle</option>
+                  <option data-w="5">Maltese</option>
+                  <option data-w="5">Shih Tzu</option>
+                  <option data-w="6">Schnauzer</option>
+                  <option data-w="8">Golden Retriever</option>
+                  <option data-w="8">Border Collie</option>
+                  <option data-w="10">Labrador</option>
+                  <option data-w="6">Mixed or other</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Temperament</label>
+                <div class="opt-grid" id="optTemper" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
+                  <button class="opt on"><b>Relaxed</b><span>Loves a pamper</span></button>
+                  <button class="opt"><b>A bit nervous</b><span>Needs extra time</span></button>
+                  <button class="opt"><b>First groom</b><span>Never been before</span></button>
+                </div>
+              </div>
+              <p class="hint full" id="breedHint">We use the breed to remind you when the next groom is due.</p>
+            </div>
+            <div class="step-nav"><button class="btn btn-ghost" data-back>Back</button><button class="btn btn-primary" data-next disabled>Continue</button></div>
+          </div>
+
+          <!-- step 3 -->
+          <div class="step" data-step="3">
+            <div class="step-label">Step 3 of 4</div>
+            <div class="step-title">Pick a day and time</div>
+            <div class="step-body">
+              <div class="cal-month" id="calMonth"></div>
+              <div class="cal" id="cal"></div>
+              <div class="slots" id="slots"></div>
+              <p class="hint" style="margin-top:12px">Closed Sundays and Mondays. Greyed out times are already booked.</p>
+            </div>
+            <div class="step-nav"><button class="btn btn-ghost" data-back>Back</button><button class="btn btn-primary" data-next disabled>Continue</button></div>
+          </div>
+
+          <!-- step 4 -->
+          <div class="step" data-step="4">
+            <div class="step-label">Step 4 of 4</div>
+            <div class="step-title">Your details</div>
+            <div class="step-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ownName">Your first name</label>
+                  <input class="input" id="ownName" placeholder="Sarah" maxlength="20" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="ownPhone">Mobile</label>
+                  <input class="input" id="ownPhone" placeholder="0412 345 678" inputmode="tel" maxlength="14" autocomplete="off">
+                </div>
+              </div>
+              <div class="summary" id="summary" style="margin-top:20px"></div>
+              <p class="hint" style="margin-top:12px">This is an example. Nothing is sent and nothing is stored.</p>
+            </div>
+            <div class="step-nav"><button class="btn btn-ghost" data-back>Back</button><button class="btn btn-primary" id="confirmBtn" disabled>Confirm booking</button></div>
+          </div>
+
+          <!-- done -->
+          <div class="step" data-step="5">
+            <div class="done-head">
+              <span class="done-check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div>
+                <div class="step-title" id="doneTitle" style="margin:0">You're booked in!</div>
+                <p class="muted small" id="doneSub"></p>
+              </div>
+            </div>
+            <p style="margin-top:24px;font-weight:650">Here's everything that happens next, automatically:</p>
+            <ol class="next-list" id="nextList"></ol>
+            <div class="step-nav" style="justify-content:flex-start;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-soft" id="againBtn">Book another dog</button>
+              <a class="btn btn-ghost" href="../#plans">Get this for your salon</a>
+            </div>
+          </div>
         </div>
-        <div class="ledger-row">
-          <div class="ledger-name">Puppy's first groom</div>
-          <ul class="ledger-items"><li>A slow, gentle introduction — no clippers on the first visit</li></ul>
-          <div class="ledger-price">$45</div>
+
+        <div class="book-phone">
+          <div id="bookPhone"></div>
+          <p class="book-phone-cap" id="phoneCap">This is your phone. Finish booking and watch your confirmation arrive.</p>
         </div>
       </div>
     </div>
@@ -116,61 +244,75 @@
 
   <section id="gallery">
     <div class="wrap">
-      <h2>Recent grooms</h2>
-      <p class="lede" style="margin-top:14px;">Every client gets a photo like this texted to them the moment their dog's ready.</p>
-      <div class="gallery">
-        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#1FBFA8"/><circle cx="80" cy="90" r="44" fill="#F5F1E7"/><circle cx="58" cy="60" r="15" fill="#F5F1E7"/><circle cx="102" cy="60" r="15" fill="#F5F1E7"/></svg>
-        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#FF5E62"/><circle cx="80" cy="90" r="44" fill="#F5F1E7"/><circle cx="58" cy="60" r="15" fill="#F5F1E7"/><circle cx="102" cy="60" r="15" fill="#F5F1E7"/></svg>
-        <svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#FFC94A"/><circle cx="80" cy="90" r="44" fill="#17222B"/><circle cx="58" cy="60" r="15" fill="#17222B"/><circle cx="102" cy="60" r="15" fill="#17222B"/></svg>
+      <h2 class="reveal">Fresh from the salon</h2>
+      <p class="lede reveal d1" style="margin-top:14px">A few of our recent regulars, looking their very best.</p>
+      <div class="gallery reveal">
+        <figure><img src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?auto=format&fit=crop&w=800&q=75" alt="A fluffy white dog in a blue bandana"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1789846958884-94ff897e7b96?auto=format&fit=crop&w=600&q=75" alt="A white poodle on a lawn"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1693615774176-a5560f55ac49?auto=format&fit=crop&w=600&q=75" alt="A golden dog close up"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1782022491533-267c13b410bf?auto=format&fit=crop&w=1000&q=75" alt="Two happy dogs in front of yellow flowers"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=600&q=75" alt="A white shih tzu puppy running on grass"></figure>
       </div>
     </div>
   </section>
 
-  <section id="reviews">
+  <section id="reviews" style="padding-top:0">
     <div class="wrap">
-      <h2>What dog owners say</h2>
-      <p class="lede" style="margin-top:14px;">Illustrative reviews for this example site.</p>
+      <h2 class="reveal">What owners say</h2>
+      <p class="tiny reveal" style="margin-top:10px">Example reviews written for this demo site.</p>
       <div class="reviews">
-        <div class="review-card">
-          <p class="review-quote">"Booked in two minutes on my phone and got a photo the second she was done. Didn't expect that."</p>
-          <p class="review-name">— example review, Brunswick</p>
+        <div class="review reveal">
+          <div class="pc-stars">★★★★★</div>
+          <p>Booking took a minute and the photo when Bella was done made my whole day. She came home so happy.</p>
+          <div class="by"><img src="https://images.unsplash.com/photo-1663108903748-590d5fa4b2d1?auto=format&fit=crop&w=120&q=70" alt=""><div><b>Sarah</b><span>Bella's owner</span></div></div>
         </div>
-        <div class="review-card">
-          <p class="review-quote">"The text reminder came right when Milo was due again. I didn't have to think about it at all."</p>
-          <p class="review-name">— example review, Northcote</p>
+        <div class="review reveal d1">
+          <div class="pc-stars">★★★★★</div>
+          <p>Milo is nervous with strangers but they took it slow. The reminder text means I never forget his next cut.</p>
+          <div class="by"><img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=120&q=70" alt=""><div><b>James</b><span>Milo's owner</span></div></div>
         </div>
-        <div class="review-card">
-          <p class="review-quote">"First groom for our puppy and they were so patient with him. Already booked the next one."</p>
-          <p class="review-name">— example review, Thornbury</p>
+        <div class="review reveal d2">
+          <div class="pc-stars">★★★★★</div>
+          <p>Got a cancellation spot through the waitlist the same week. Archie looks like a show dog now.</p>
+          <div class="by"><img src="https://images.unsplash.com/photo-1760596687383-887f0eeae71b?auto=format&fit=crop&w=120&q=70" alt=""><div><b>Priya</b><span>Archie's owner</span></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="book">
-    <div class="wrap" style="text-align:center;">
-      <h2 style="max-width:none;">Book your dog's next groom</h2>
-      <p class="lede" style="margin:16px auto 0;text-align:center;">Pick a time that suits you — we'll confirm by text.</p>
-      <div style="margin-top:28px;">
-        <button class="btn btn-solid" id="demoBookBtn" type="button">Choose a time</button>
+  <section id="visit" style="padding-top:0">
+    <div class="wrap visit">
+      <div class="visit-card reveal">
+        <h2>Come and visit</h2>
+        <p class="lede" style="margin-top:14px">Shop 3, 18 Example Street, Sydney. Free parking out the back.</p>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Monday</span>Closed</li>
+          <li data-d="2"><span>Tuesday</span>8:00am to 5:00pm</li>
+          <li data-d="3"><span>Wednesday</span>8:00am to 5:00pm</li>
+          <li data-d="4"><span>Thursday</span>8:00am to 7:00pm</li>
+          <li data-d="5"><span>Friday</span>8:00am to 5:00pm</li>
+          <li data-d="6"><span>Saturday</span>8:00am to 4:00pm</li>
+          <li data-d="0"><span>Sunday</span>Closed</li>
+        </ul>
       </div>
-      <p class="note" id="demoNote">This is a demo — booking isn't live here. On a real Paws &amp; Co site, this opens the booking calendar.</p>
+      <div class="map reveal d1" aria-hidden="true">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="14" fill="none" opacity=".8" stroke-linecap="round"><path d="M-20 260 C 120 230, 260 300, 620 210"/><path d="M180 -20 C 200 120, 260 260, 230 420"/><path d="M420 -20 L 380 420"/></g><g stroke="#fff" stroke-width="6" fill="none" opacity=".6"><path d="M-20 90 L 620 140"/><path d="M60 -20 L 120 420"/><path d="M520 -20 C 500 140, 560 260, 520 420"/></g></svg>
+        <div class="pin"><b>Paws &amp; Co</b><i></i></div>
+      </div>
     </div>
   </section>
-
 </main>
 
-<footer>
+<footer class="pc-footer">
   <div class="wrap">
-    <div>Paws &amp; Co — example built by Groomhaus.</div>
-    <div><a href="../index.html">groomhaus.com.au</a></div>
+    <span>Paws &amp; Co is a pretend salon. This site is an example built by Groomhaus.</span>
+    <a href="../">groomhaus.com.au</a>
   </div>
 </footer>
 
-<script>
-  document.getElementById('demoBookBtn').addEventListener('click', function(){
-    document.getElementById('demoNote').classList.add('show');
-  });
-</script>
+<a class="tour-pill" href="../features/"><i>←</i>Back to the Groomhaus tour</a>
+
+<script src="../assets/js/phone.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

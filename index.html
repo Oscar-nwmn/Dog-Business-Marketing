@@ -3,309 +3,323 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Groomhaus — websites and booking for dog grooming businesses</title>
-<meta name="description" content="A friendly website, instant booking and the after-groom photo text your clients can't help but share — built for dog groomers.">
-<link rel="stylesheet" href="assets/css/style.css">
+<title>Groomhaus | Websites that keep dog groomers fully booked</title>
+<meta name="description" content="Online booking, reminders timed to each dog's coat, and a photo text at pickup that clients love to share. Built and run for dog groomers.">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
-<div class="blobs" aria-hidden="true">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-</div>
-
-<nav class="nav">
-  <div class="wrap">
-    <a href="#top" class="brand">
-      <svg class="mark mascot" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#FFC94A" stroke="#17222B" stroke-width="2"/>
-        <ellipse cx="10" cy="13" rx="6" ry="8" fill="#17222B"/>
-        <ellipse cx="30" cy="13" rx="6" ry="8" fill="#17222B"/>
-        <circle cx="20" cy="23" r="10" fill="#fff" stroke="#17222B" stroke-width="2"/>
-        <circle class="eye" cx="16" cy="21" r="1.8" fill="#17222B"/>
-        <circle class="eye" cx="24" cy="21" r="1.8" fill="#17222B"/>
-        <path d="M17 26 Q20 29 23 26" stroke="#17222B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      </svg>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Groomhaus home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5S15.9 20 12 20s-7-2.9-7-6.5z" fill="#F2B48C"/><circle cx="6.5" cy="6.5" r="2.2" fill="#fff"/><circle cx="17.5" cy="6.5" r="2.2" fill="#fff"/><circle cx="10" cy="4" r="1.8" fill="#fff"/><circle cx="14" cy="4" r="1.8" fill="#fff"/></svg></span>
       Groomhaus
     </a>
     <ul class="nav-links">
-      <li><a href="#packages">Packages</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="demo/index.html" target="_blank" rel="noopener">Example site</a></li>
+      <li><a href="features/">How it works</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="demo/">Example site</a></li>
     </ul>
-    <a class="btn btn-solid nav-cta" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a call</a>
+    <a class="btn btn-primary btn-sm magnetic" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a call</a>
   </div>
 </nav>
 
 <main id="top">
 
-  <section style="padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,60px);">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="badge">🐾 For dog grooming businesses</span>
-        <h1 style="margin-top:20px;">Turn every groom into <span class="scrawl">the next booking.</span></h1>
-        <p class="lede" style="margin-top:20px;">
-          A friendly website, booking clients can finish on their phone, and the after-groom photo text
-          they can't help but share — so your calendar fills itself between appointments.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a 10-minute call</a>
-          <a class="btn btn-ghost" href="demo/index.html" target="_blank" rel="noopener">See a real example</a>
+        <span class="pill-tag reveal"><span class="dot"></span>Websites for dog groomers</span>
+        <h1 class="reveal d1">The website that keeps your grooming book full.</h1>
+        <p class="lede reveal d2">Online booking, reminders timed to each dog's coat, and a photo text at pickup that clients love to share. We set it all up. It runs itself from day one.</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn btn-primary magnetic" href="features/">See how it works
+            <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-soft" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a 10 minute call</a>
         </div>
+        <ul class="assure reveal d3">
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Month to month</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your domain stays yours</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live within a week</li>
+        </ul>
       </div>
 
-      <div>
-        <div class="ba-slider" aria-label="Drag to see a before and after groom">
-          <div class="ba-layer ba-before" style="background:linear-gradient(160deg,#E7DCCB,#D8CBB4);">
-            <svg viewBox="0 0 200 200" width="70%">
-              <ellipse cx="100" cy="128" rx="58" ry="46" fill="#9C8B6E"/>
-              <path d="M52 110 Q40 90 55 78 Q48 64 66 60 Q70 46 90 50 Q100 36 114 50 Q134 46 136 62 Q152 68 144 82 Q158 94 146 112"
-                fill="none" stroke="#7a6a50" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="80" cy="112" r="4" fill="#17222B"/>
-              <circle cx="118" cy="112" r="4" fill="#17222B"/>
-              <ellipse cx="99" cy="128" rx="10" ry="7" fill="#4a3f2f"/>
-            </svg>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1693615775129-f2004d6e3e0b?auto=format&fit=crop&w=1100&q=80" alt="">
           </div>
-          <div class="ba-layer ba-after" style="background:linear-gradient(160deg,#FFE9C7,#FFD39A);">
-            <svg viewBox="0 0 200 200" width="70%">
-              <ellipse cx="100" cy="130" rx="50" ry="42" fill="#FFF3DC"/>
-              <circle cx="80" cy="112" r="5" fill="#17222B"/>
-              <circle cx="120" cy="112" r="5" fill="#17222B"/>
-              <ellipse cx="100" cy="128" rx="9" ry="6" fill="#17222B"/>
-              <path d="M86 138 Q100 148 114 138" stroke="#17222B" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M64 96 Q100 72 136 96" stroke="#FF5E62" stroke-width="8" fill="none" stroke-linecap="round"/>
-              <circle cx="100" cy="84" r="7" fill="#FF5E62"/>
-            </svg>
-          </div>
-          <div class="ba-handle"><div class="ba-grip">
-            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 7L3 12L8 17M16 7L21 12L16 17" stroke="#17222B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div></div>
-          <span class="ba-tag before">Before</span>
-          <span class="ba-tag after">After</span>
-        </div>
-        <p class="ba-hint">try dragging me!</p>
 
-        <div class="reel-slot" id="reelSlot">
-          Drop a Higgsfield-exported clip here and it loops in place of this box — see the brief below.
+          <div class="float-card fc-1">
+            <span class="ic" style="background:#DCE5DE"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" stroke="#2F4A3F" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>New booking</strong><span>Bella, full groom. Sat 10:30</span></div>
+          </div>
+
+          <div class="float-card fc-2">
+            <span class="ic" style="background:#F6E6DC"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 00-6-6zM10 19a2 2 0 004 0" stroke="#B4622F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>Reminder sent</strong><span>Milo is due for his next groom</span></div>
+          </div>
+
+          <div class="float-card fc-3">
+            <span class="ic" style="background:#FFF4DE"><svg viewBox="0 0 24 24" fill="#E0A253"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
+            <div><strong>New 5 star review</strong><span class="stars">★★★★★</span></div>
+          </div>
+
+          <div class="float-card fc-amount">+ $95 booked while you groomed</div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>🐾 More bookings</span><span>✂️ Happier groomers</span><span>📱 Zero missed calls</span><span>⭐ More reviews</span>
-      <span>🐾 More bookings</span><span>✂️ Happier groomers</span><span>📱 Zero missed calls</span><span>⭐ More reviews</span>
-    </div>
-  </div>
-
-  <section class="reveal">
-    <div class="wrap proof">
-      <div class="proof-item">
-        <div class="stat-num"><span data-count="100" data-suffix="%">0%</span></div>
-        <div class="stat-label">of the domain, site and client list is yours</div>
-      </div>
-      <div class="proof-item">
-        <div class="stat-num"><span data-count="30" data-suffix=" days">0</span></div>
-        <div class="stat-label">notice to leave — no lock-in contract</div>
-      </div>
-      <div class="proof-item">
-        <div class="stat-num"><span data-count="90" data-suffix="%">0%</span></div>
-        <div class="stat-label">of texts get read within minutes*</div>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:14px;">*industry-wide SMS open-rate average, not a Groomhaus-specific figure</p>
-  </section>
-
-  <section class="reveal">
+  <!-- STORY -->
+  <section class="story" id="story">
     <div class="wrap">
-      <h2>What actually gets you more bookings</h2>
-      <div class="value-grid" style="margin-top:34px;">
-        <div class="value-card">
-          <div class="icon" style="background:#FFE3E3;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#FF5E62" stroke-width="2.2"/><path d="M3 10H21" stroke="#FF5E62" stroke-width="2.2"/><path d="M8 3V7M16 3V7" stroke="#FF5E62" stroke-width="2.2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Rebooking, timed to the breed</h3>
-          <p>A poodle needs grooming every 4–6 weeks, a lab every 8–12. The reminder goes out on the dog's
-          actual schedule, not a generic nudge.</p>
-        </div>
-        <div class="value-card">
-          <div class="icon" style="background:#D3F5EE;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#1FBFA8" stroke-width="2.2"/><circle cx="12" cy="13.5" r="3.5" stroke="#1FBFA8" stroke-width="2.2"/><path d="M8 7L9.5 4H14.5L16 7" stroke="#1FBFA8" stroke-width="2.2"/></svg>
-          </div>
-          <h3>The photo that sells itself</h3>
-          <p>An after-groom text with a photo gets opened, loved and sent to every dog-owning friend they have.
-          It's advertising that happens on its own.</p>
-        </div>
-        <div class="value-card">
-          <div class="icon" style="background:#FFF1C9;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z" stroke="#D9960A" stroke-width="2.2"/></svg>
-          </div>
-          <h3>Missed-call text-back</h3>
-          <p>A call missed mid-groom gets an instant text with a booking link — so the job doesn't go to
-          the next groomer on the list.</p>
+      <div class="section-head reveal">
+        <h2>What your clients experience</h2>
+        <p class="lede">From the first booking to the next one, every message sends itself. Scroll or tap through a real visit and watch the phone.</p>
+      </div>
+
+      <div class="story-grid">
+        <ol class="story-steps" id="storySteps">
+          <li class="story-step active" data-step="0">
+            <span class="when">Day 1, 9:14pm</span>
+            <h3>Booked online in under a minute.</h3>
+            <p>Sarah books Bella's groom from the couch at 9pm. No phone tag, no waiting for you to finish a clip. She gets a confirmation text straight away.</p>
+          </li>
+          <li class="story-step" data-step="1">
+            <span class="when">Day before, 10:00am</span>
+            <h3>A friendly nudge the day before.</h3>
+            <p>No-shows drop because everyone gets a nudge the day before. If plans change, they reschedule themselves and the slot reopens.</p>
+          </li>
+          <li class="story-step" data-step="2">
+            <span class="when">Groom day, 12:40pm</span>
+            <h3>A photo the moment she's ready.</h3>
+            <p>You snap one picture. Sarah gets it with a ready-for-pickup text. This is the message owners screenshot and send to every dog person they know.</p>
+          </li>
+          <li class="story-step" data-step="3">
+            <span class="when">Groom day, 2:00pm</span>
+            <h3>A review, asked for at the perfect moment.</h3>
+            <p>An hour after pickup, while she's still smiling at Bella, the site asks for a quick rating and a Google review. Your star count climbs without you asking anyone.</p>
+          </li>
+          <li class="story-step" data-step="4">
+            <span class="when">6 weeks later</span>
+            <h3>Rebooked right when Bella is due.</h3>
+            <p>Every coat grows at its own pace. Because the reminder is timed to Bella's breed, it lands exactly when she needs you, and she's booked in again.</p>
+          </li>
+        </ol>
+
+        <div class="story-phone-col">
+          <div class="story-sticky"><div id="storyPhone"></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="packages" class="reveal">
+  <!-- CALCULATOR -->
+  <section id="calculator" style="background:var(--surface);padding-top:0;">
     <div class="wrap">
-      <h2>Packages</h2>
-      <p class="lede" style="margin-top:14px;">One setup fee, then a flat monthly rate. You own the domain and the client list from day one.</p>
-
-      <div class="pkg-grid">
-        <div class="pkg-card">
-          <h3>Setup</h3>
-          <div class="pkg-price">$500<span> once</span></div>
-          <ul class="pkg-items">
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> One-page booking website</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Google Business Profile fixed up</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Review QR card for the counter</li>
-          </ul>
-        </div>
-
-        <div class="pkg-card">
-          <h3>Starter</h3>
-          <div class="pkg-price">$149<span> /mo</span></div>
-          <ul class="pkg-items">
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Smart rebooking texts</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Review request after every visit</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> After-groom photo text</li>
-          </ul>
-        </div>
-
-        <div class="pkg-card featured">
-          <span class="pkg-badge">★ Most popular</span>
-          <h3>Growth</h3>
-          <div class="pkg-price">$249<span style="color:#c9d1db;"> /mo</span></div>
-          <ul class="pkg-items">
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FFC94A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Starter</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FFC94A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Missed-call text-back</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FFC94A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Cancellation filler from a waitlist</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FFC94A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Monthly report</li>
-          </ul>
-        </div>
-
-        <div class="pkg-card">
-          <h3>Growth + Ads</h3>
-          <div class="pkg-price">$249<span> /mo + ads</span></div>
-          <ul class="pkg-items">
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Growth</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Local Instagram &amp; Facebook ads, 5–10km</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="#FF5E62" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Ad spend billed direct to your card (~$300–400/mo)</li>
-          </ul>
-        </div>
+      <div class="section-head reveal">
+        <h2>What missed calls are costing you</h2>
+        <p class="lede">Move the sliders to match your salon. Every missed call that goes to voicemail is a client who might book with the next groomer on Google.</p>
       </div>
-    </div>
-  </section>
 
-  <section class="reveal">
-    <div class="wrap">
-      <h2>Why I built this</h2>
-      <div class="note-card" style="margin-top:28px;">
-        <p>I design and build things for a living — not run a marketing agency. I kept noticing the
-        same pattern: groomers do brilliant work and still lose easy money to a missed call or a forgotten
-        rebooking. This is the fix I'd want if I ran a grooming business myself: a site that's actually yours,
-        and the follow-up that happens without anyone having to remember it.</p>
-        <div class="note-who">
-          <svg class="note-avatar" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#FFC94A"/><circle cx="19" cy="15" r="6" fill="#17222B"/><path d="M6 32c2-8 8-11 13-11s11 3 13 11" fill="#17222B"/></svg>
+      <div class="calc reveal d1">
+        <div class="calc-inputs" style="background:var(--bg);">
+          <div class="range">
+            <div class="range-top"><label for="rCalls">Calls you miss each week</label><output id="oCalls">6</output></div>
+            <input type="range" id="rCalls" min="0" max="30" value="6">
+          </div>
+          <div class="range">
+            <div class="range-top"><label for="rPrice">Your average groom</label><output id="oPrice">$90</output></div>
+            <input type="range" id="rPrice" min="40" max="200" step="5" value="90">
+          </div>
+          <div class="range">
+            <div class="range-top"><label for="rLost">Missed callers who book elsewhere</label><output id="oLost">4 in 10</output></div>
+            <input type="range" id="rLost" min="1" max="10" value="4">
+          </div>
+        </div>
+
+        <div class="calc-out">
           <div>
-            <div class="note-name">Oscar — founder, Groomhaus</div>
-            <div class="note-biz">Designer &amp; builder, Sydney</div>
+            <div class="label">Walking out the door each month</div>
+            <div class="calc-big" id="calcBig">$936</div>
+          </div>
+          <div class="calc-sub">
+            <div>That is about <b id="calcJobs">10</b> grooms a month that never reach your book.</div>
+            <div>The Growth plan pays for itself after <b id="calcPay">3</b> saved bookings.</div>
           </div>
         </div>
       </div>
+      <p class="tiny calc-note reveal">An estimate using your numbers and roughly 4.3 weeks in a month. Not a promise of results.</p>
     </div>
   </section>
 
-  <section class="reveal">
+  <!-- PLANS -->
+  <section id="plans">
     <div class="wrap">
-      <div class="band">
-        <div class="band-inner">
-          <div>
-            <h2>No lock-in. <span class="scrawl" style="color:var(--gold);">You own everything.</span></h2>
-            <p class="lede" style="margin-top:14px;">Set up that way from day one, so nothing breaks — and nothing costs you — if you ever want out.</p>
-          </div>
-          <ul class="reassure">
-            <li><span class="tickwrap">✓</span> Month-to-month, cancel with 30 days' notice</li>
-            <li><span class="tickwrap">✓</span> Domain registered in your name, on your card</li>
-            <li><span class="tickwrap">✓</span> Site, data and client list stay yours if we part ways</li>
-            <li><span class="tickwrap">✓</span> One setup fee — no surprise costs after</li>
+      <div class="section-head center reveal">
+        <h2>Simple plans. One setup fee.</h2>
+        <p class="lede">Pick what you need today. Move up or down any month.</p>
+      </div>
+
+      <div class="setup-note reveal">
+        <span class="price">$500 once</span>
+        <p>Every plan starts with setup: your website and booking page, your Google profile polished up, and a review card for the counter.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="plan-top"><span class="plan-name">Essentials</span></div>
+          <div class="plan-price"><b>$149</b><span>a month</span></div>
+          <p class="plan-for">For solo groomers who want bookings and rebookings handled.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online booking website</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rebooking reminders timed to each breed</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Day-before reminders with confirm</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo text at pickup</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Review requests after every visit</li>
           </ul>
+          <a class="btn btn-soft" href="mailto:hello@groomhaus.com.au?subject=Essentials%20plan">Start with Essentials</a>
+        </article>
+
+        <article class="plan best reveal d1">
+          <div class="plan-top"><span class="plan-name">Growth</span><span class="plan-flag">Most popular</span></div>
+          <div class="plan-price"><b>$249</b><span>a month</span></div>
+          <p class="plan-for">For salons that want every slot filled, every week.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.16)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#F2B48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Essentials</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.16)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#F2B48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Missed-call text-back</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.16)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#F2B48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Waitlist that fills cancellations</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.16)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#F2B48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Win-back texts for lapsed clients</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.16)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#F2B48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly results report</li>
+          </ul>
+          <a class="btn btn-soft" href="mailto:hello@groomhaus.com.au?subject=Growth%20plan">Choose Growth</a>
+        </article>
+
+        <article class="plan reveal d2">
+          <div class="plan-top"><span class="plan-name">Growth + Ads</span></div>
+          <div class="plan-price"><b>$249</b><span>a month, plus ads</span></div>
+          <p class="plan-for">When you want brand new clients, not just regulars.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Growth</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Local Instagram and Facebook ads</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Before and after ads made for you</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DCE5DE"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#2F4A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bookings from ads land in your calendar</li>
+          </ul>
+          <p class="plan-ads">Ad budget is paid straight to Meta on your own card, usually from $300 a month.</p>
+          <a class="btn btn-soft" href="mailto:hello@groomhaus.com.au?subject=Growth%20plus%20Ads">Ask about ads</a>
+        </article>
+      </div>
+
+      <div class="compare-toggle">
+        <button class="btn btn-soft btn-sm" id="compareBtn" aria-expanded="false" aria-controls="compare">Compare every feature</button>
+      </div>
+      <div class="compare" id="compare">
+        <div class="compare-table">
+          <table>
+            <thead><tr><th>Feature</th><th>Essentials</th><th>Growth</th><th>Growth + Ads</th></tr></thead>
+            <tbody>
+              <tr><td>Website with online booking</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Google profile set up and polished</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Breed-timed rebooking reminders</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Day-before reminder with confirm</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Ready for pickup photo text</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Review requests</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Missed-call text-back</td><td class="no">·</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Waitlist for cancellations</td><td class="no">·</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Lapsed-client win-back</td><td class="no">·</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Monthly results report</td><td class="no">·</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Local Meta ads, managed</td><td class="no">·</td><td class="no">·</td><td class="yes">✓</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="how" class="reveal">
+  <!-- EXAMPLE CTA -->
+  <section id="example" style="padding-top:0;">
     <div class="wrap">
-      <h2>From a phone call to a live booking page</h2>
-      <div class="value-grid" style="margin-top:34px;">
-        <div class="value-card">
-          <h3 style="color:var(--coral);font-size:2.2rem;margin-bottom:8px;font-family:var(--font-head);">1</h3>
-          <h3>We build it</h3>
-          <p>Site, booking page and Google profile, built around your services and existing reviews.</p>
+      <div class="example-card reveal">
+        <div class="example-photo">
+          <img src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?auto=format&fit=crop&w=1100&q=80" alt="A freshly groomed fluffy white dog in a blue bandana">
+          <div class="example-browser"><span class="dots"><i></i><i></i><i></i></span><span class="url">pawsandco.com.au</span></div>
         </div>
-        <div class="value-card">
-          <h3 style="color:var(--coral);font-size:2.2rem;margin-bottom:8px;font-family:var(--font-head);">2</h3>
-          <h3>It goes live</h3>
-          <p>You keep the domain and the client list, always. We only manage what runs on top of it.</p>
-        </div>
-        <div class="value-card">
-          <h3 style="color:var(--coral);font-size:2.2rem;margin-bottom:8px;font-family:var(--font-head);">3</h3>
-          <h3>Bookings follow up themselves</h3>
-          <p>Rebooking texts, review requests and the photo text run on their own from the first booking.</p>
+        <div class="example-body">
+          <h2>Try a real groomer site yourself.</h2>
+          <p class="lede">We built a complete site for a pretend salon, Paws &amp; Co. Everything works. Book a groom, watch the texts arrive, see when each reminder is scheduled.</p>
+          <ul class="example-list">
+            <li><span class="n">1</span>Take a short tour of every feature</li>
+            <li><span class="n">2</span>Open the Paws &amp; Co site</li>
+            <li><span class="n">3</span>Book a groom and watch what happens</li>
+          </ul>
+          <div class="example-actions">
+            <a class="btn btn-primary magnetic" href="features/">Start the tour
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-soft" href="demo/">Go straight to the site</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="reveal">
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0;">
     <div class="wrap">
-      <h2 style="text-align:center;">Questions groomers usually ask</h2>
-      <div class="faq" style="margin-top:34px;">
-        <div class="faq-item">
-          <div class="faq-q">Do I need to sign a contract?<span class="faq-plus"></span></div>
-          <div class="faq-a">No. It's month to month from the start — you can leave any time with 30 days' notice.</div>
+      <div class="section-head center reveal"><h2>Questions groomers ask</h2></div>
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Is there a contract?<span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="#1D2420" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          <div class="faq-a"><div><p>No. Plans are month to month. If you want to stop, give us 30 days' notice and that's it.</p></div></div>
         </div>
-        <div class="faq-item">
-          <div class="faq-q">What happens if I want to leave?<span class="faq-plus"></span></div>
-          <div class="faq-a">You keep the domain, the site and your client contacts — they were registered in your name from day one.</div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">What happens to my site if I leave?<span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="#1D2420" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          <div class="faq-a"><div><p>It stays yours. Your domain is registered in your name, and we hand over the site files and your full client list.</p></div></div>
         </div>
-        <div class="faq-item">
-          <div class="faq-q">What's covered by the setup fee?<span class="faq-plus"></span></div>
-          <div class="faq-a">The one-page booking site, your Google Business Profile fixed up, and a review QR card ready for the counter.</div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Do I need to be good with tech?<span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="#1D2420" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          <div class="faq-a"><div><p>Not at all. We build and run everything. Your only job is to snap the pickup photo, and even that is one tap.</p></div></div>
         </div>
-        <div class="faq-item">
-          <div class="faq-q">How fast can this go live?<span class="faq-plus"></span></div>
-          <div class="faq-a">Most groomers are live within a week of our call, once we've got your services, prices and a few photos.</div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">How quickly can I be live?<span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="#1D2420" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          <div class="faq-a"><div><p>Usually within a week of our first call, once we have your services, prices and a few photos.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Who pays for the text messages?<span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="#1D2420" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          <div class="faq-a"><div><p>Texts are billed at cost to your own card with auto top up, so they never run out. For most salons that's a few dollars a week.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
-    <div class="wrap" style="text-align:center;">
-      <h2>Ready to stop losing jobs to a missed call?</h2>
-      <p class="lede" style="margin:16px auto 0;text-align:center;">A 10-minute call is enough to see if this fits your business.</p>
-      <div style="margin-top:28px;">
-        <a class="btn btn-solid" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a 10-minute call</a>
+  <!-- FINAL -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="final reveal">
+        <h2>Ready for a book that fills itself?</h2>
+        <p class="lede">A 10 minute call is enough to see if it fits your salon. No pressure, no slides.</p>
+        <a class="btn btn-soft magnetic" href="mailto:hello@groomhaus.com.au?subject=Book%20a%20call">Book a 10 minute call</a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <div>Groomhaus — websites and booking for dog grooming businesses.</div>
-    <div><a href="mailto:hello@groomhaus.com.au">hello@groomhaus.com.au</a></div>
+    <span>Groomhaus. Websites for dog groomers, made in Sydney.</span>
+    <span><a href="features/">How it works</a> &nbsp; <a href="demo/">Example site</a> &nbsp; <a href="mailto:hello@groomhaus.com.au">hello@groomhaus.com.au</a></span>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/phone.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

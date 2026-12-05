@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How it works | Groomhaus</title>
+<meta name="description" content="Try every feature of a Groomhaus website: online booking, breed-timed reminders, pickup photos, missed-call text-back, reviews and a waitlist.">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../" class="brand" aria-label="Groomhaus home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5S15.9 20 12 20s-7-2.9-7-6.5z" fill="#F2B48C"/><circle cx="6.5" cy="6.5" r="2.2" fill="#fff"/><circle cx="17.5" cy="6.5" r="2.2" fill="#fff"/><circle cx="10" cy="4" r="1.8" fill="#fff"/><circle cx="14" cy="4" r="1.8" fill="#fff"/></svg></span>
+      Groomhaus
+    </a>
+    <ul class="nav-links">
+      <li><a href="./" aria-current="page">How it works</a></li>
+      <li><a href="../#plans">Plans</a></li>
+      <li><a href="../demo/">Example site</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm magnetic" href="../demo/">Open example site</a>
+  </div>
+</nav>
+
+<main>
+  <header class="f-hero">
+    <div class="wrap">
+      <span class="pill-tag reveal"><span class="dot"></span>Interactive tour</span>
+      <h1 class="reveal d1">Everything your new website does for you.</h1>
+      <p class="lede reveal d2">Seven things that run quietly in the background, every single day. Each one below is live. Tap, choose and watch the phone.</p>
+      <nav class="f-index reveal d3" aria-label="Features">
+        <a href="#booking">Online booking</a>
+        <a href="#rebook">Rebooking reminders</a>
+        <a href="#confirm">Day-before reminder</a>
+        <a href="#photo">Pickup photo</a>
+        <a href="#missed">Missed calls</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1 BOOKING -->
+  <section class="feature" id="booking">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">1 of 7</span>
+        <h2>Clients book themselves, any time of day.</h2>
+        <p class="lede">Most grooming bookings are made at night, long after you've closed. Your site takes them for you, only offers times you actually have free, and confirms instantly.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" stroke="#2F4A3F" stroke-width="1.8"/><path d="M3.5 10h17" stroke="#2F4A3F" stroke-width="1.8"/></svg></span><span><b>Your real calendar.</b> Only open slots show, with the right length for each service.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4l2.5 5 5.5.8-4 3.9 1 5.5L12 16.6 7 19.2l1-5.5-4-3.9 5.5-.8z" stroke="#2F4A3F" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Add ons at checkout.</b> Nails, teeth and de-shed get offered while they book, so the ticket goes up.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Instant confirmation.</b> A text lands the second they book, so nobody wonders if it worked.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1">
+        <div class="demo-panel">
+          <div>
+            <div class="demo-label">Choose a service</div>
+            <div class="choice-row" id="bkService">
+              <button class="choice" data-v="Wash and Tidy" data-p="65">Wash &amp; tidy<small>$65, 1 hr</small></button>
+              <button class="choice on" data-v="Full Groom" data-p="95">Full groom<small>$95, 2 hr</small></button>
+              <button class="choice" data-v="Puppy Intro" data-p="50">Puppy intro<small>$50, 45 min</small></button>
+            </div>
+          </div>
+          <div>
+            <div class="demo-label">Pick a day</div>
+            <div class="choice-row" id="bkDay"></div>
+          </div>
+          <div>
+            <div class="demo-label">Pick a time</div>
+            <div class="choice-row" id="bkTime">
+              <button class="choice">8:30am</button>
+              <button class="choice on">10:30am</button>
+              <button class="choice">1:00pm</button>
+              <button class="choice">3:00pm</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="bkGo" style="justify-self:start">Book Bella in</button>
+        </div>
+        <div id="phoneBooking"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 REBOOK -->
+  <section class="feature" id="rebook" style="background:var(--surface)">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">2 of 7</span>
+        <h2>Reminders that know when each dog is due.</h2>
+        <p class="lede">A poodle needs you every 4 to 6 weeks. A lab, every 10 or so. Your site remembers every dog's breed and last visit, then texts the owner right when they're due, with a one-tap booking link.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#2F4A3F" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Timed to the coat.</b> Every breed gets a sensible default. You can set any dog to anything from 2 to 12 weeks.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>One tap to rebook.</b> The text offers their usual day and time, so saying yes takes a second.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Personal, not spammy.</b> It uses the dog's name and only sends when a booking is actually due.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1" style="background:var(--bg)">
+        <div class="demo-panel">
+          <div class="field">
+            <label for="rbName">Dog's name</label>
+            <input class="input" id="rbName" value="Bella" maxlength="16" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="rbBreed">Breed</label>
+            <select class="input" id="rbBreed">
+              <option value="5">Poodle</option>
+              <option value="6" selected>Cavoodle</option>
+              <option value="5">Maltese</option>
+              <option value="5">Shih Tzu</option>
+              <option value="6">Schnauzer</option>
+              <option value="8">Golden Retriever</option>
+              <option value="10">Labrador</option>
+            </select>
+          </div>
+          <div class="range" style="margin:0">
+            <div class="range-top"><label for="rbWeeks">Remind every</label><output id="rbWeeksOut">6 weeks</output></div>
+            <input type="range" id="rbWeeks" min="2" max="12" value="6">
+          </div>
+          <div class="panel-card" style="background:var(--surface)">
+            <div class="timeline">
+              <div class="tl"><div class="pt"><i></i></div><b>Last groom</b><span id="tl0"></span></div>
+              <div class="tl hot"><div class="pt"><i></i></div><b>Text sent</b><span id="tl1"></span></div>
+              <div class="tl"><div class="pt"><i></i></div><b>Due date</b><span id="tl2"></span></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="rbGo" style="justify-self:start">Send the reminder now</button>
+        </div>
+        <div id="phoneRebook"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 CONFIRM -->
+  <section class="feature" id="confirm">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">3 of 7</span>
+        <h2>Fewer no-shows, without a single phone call.</h2>
+        <p class="lede">The day before every appointment, clients get a reminder with a confirm button. Your schedule updates the moment they tap, so you know exactly who's coming.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 00-6-6zM10 19a2 2 0 004 0" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sent 24 hours ahead.</b> Plenty of time to remind, or to free the slot if plans changed.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Live status.</b> Confirmed, unconfirmed or rescheduled, right on your day view.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Optional deposits.</b> Ask for a small deposit only from clients who've missed before.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1">
+        <div class="demo-panel">
+          <div class="demo-label">Your schedule for tomorrow</div>
+          <div class="sched" id="cfSched">
+            <div class="sched-row"><span class="t">8:30</span><span class="who">Milo<small>Labrador, wash and tidy</small></span><span class="status ok">Confirmed</span></div>
+            <div class="sched-row" id="cfBella"><span class="t">10:30</span><span class="who">Bella<small>Cavoodle, full groom</small></span><span class="status warn" id="cfStatus">Waiting</span></div>
+            <div class="sched-row"><span class="t">1:00</span><span class="who">Archie<small>Schnauzer, full groom</small></span><span class="status ok">Confirmed</span></div>
+          </div>
+          <p class="small muted">Tap <b>Confirm</b> on the phone and watch Bella's status change.</p>
+          <button class="btn btn-soft btn-sm" id="cfReset" style="justify-self:start">Replay</button>
+        </div>
+        <div id="phoneConfirm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PHOTO -->
+  <section class="feature" id="photo" style="background:var(--surface)">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">4 of 7</span>
+        <h2>The photo that markets your salon for you.</h2>
+        <p class="lede">When a dog is finished, you tap one button and snap a picture. The owner gets it with a ready-for-pickup text. It's the message they show their partner, their mum and their group chat.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12.5" rx="3" stroke="#2F4A3F" stroke-width="1.8"/><circle cx="12" cy="13.2" r="3.2" stroke="#2F4A3F" stroke-width="1.8"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7" stroke="#2F4A3F" stroke-width="1.8"/></svg></span><span><b>One tap for you.</b> Snap, send, done. No typing between dogs.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1016 0 8 8 0 10-16 0" stroke="#2F4A3F" stroke-width="1.8"/><path d="M9.5 12.5l2 2 3.5-4" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>No more "is she ready?" calls.</b> Owners know the exact moment to come.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17l-3 3V6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2z" stroke="#2F4A3F" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Free word of mouth.</b> Every photo is a tiny ad your client sends for you.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1" style="background:var(--bg)">
+        <div class="demo-panel">
+          <div class="demo-label">On the grooming table</div>
+          <div class="dog-card">
+            <img src="https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&w=300&q=80" alt="A small white dog having a trim">
+            <div style="flex:1"><b>Bella</b><span>Full groom, started 10:30am</span></div>
+            <span class="status warn" id="phStatus">In progress</span>
+          </div>
+          <button class="btn btn-primary" id="phGo" style="justify-self:start">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12.5" rx="3" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="13.2" r="3.2" stroke="#fff" stroke-width="1.8"/></svg>
+            Snap and send ready photo
+          </button>
+        </div>
+        <div id="phonePhoto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 MISSED -->
+  <section class="feature" id="missed">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">5 of 7</span>
+        <h2>Miss a call. Keep the booking.</h2>
+        <p class="lede">You can't answer with clippers in your hand. When a call goes unanswered, the caller gets a text within seconds with a link to book online, so they don't just ring the next groomer.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" stroke="#2F4A3F" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Works on your existing number.</b> Nothing changes for your regulars.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#2F4A3F" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Within seconds.</b> Before they've had time to search for someone else.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Your words.</b> The message sounds like you, and can promise a call back.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1">
+        <div class="demo-panel">
+          <div class="demo-label">Try it as a new client</div>
+          <div class="panel-card">
+            <p style="font-weight:600">It's Tuesday, 11am. You're mid-groom with a nervous spoodle.</p>
+            <p class="small muted" style="margin-top:6px">A new client rings. Press the button to call the salon and see what they get.</p>
+          </div>
+          <button class="btn btn-primary" id="msGo" style="justify-self:start">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+            Call Paws &amp; Co
+          </button>
+        </div>
+        <div id="phoneMissed"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 REVIEWS -->
+  <section class="feature" id="reviews" style="background:var(--surface)">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">6 of 7</span>
+        <h2>More Google reviews, on autopilot.</h2>
+        <p class="lede">An hour after pickup, every client gets a quick rating request and a direct link to your Google review page. Happy clients take 20 seconds. If someone's unhappy, you hear about it straight away too.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4l2.5 5 5.5.8-4 3.9 1 5.5L12 16.6 7 19.2l1-5.5-4-3.9 5.5-.8z" stroke="#2F4A3F" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Perfect timing.</b> Asked while the fresh cut is still being admired.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Straight to Google.</b> One tap opens your review page, no searching.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 00-6-6z" stroke="#2F4A3F" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Early warning.</b> Low ratings alert you so you can make it right fast.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1" style="background:var(--bg)">
+        <div class="demo-panel">
+          <div class="demo-label">Your Google rating</div>
+          <div class="panel-card" style="background:var(--surface);display:flex;align-items:center;gap:18px">
+            <div style="font-size:2.6rem;font-weight:700;letter-spacing:-0.04em;line-height:1" id="rvAvg">4.7</div>
+            <div><div class="stars" style="font-size:1.1rem">★★★★★</div><div class="small muted"><span id="rvCount">38</span> reviews</div></div>
+          </div>
+          <p class="small muted">Tap any star on the phone to answer as the client.</p>
+          <button class="btn btn-soft btn-sm" id="rvReset" style="justify-self:start">Replay</button>
+        </div>
+        <div id="phoneReviews"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 WAITLIST -->
+  <section class="feature" id="waitlist">
+    <div class="wrap feature-grid">
+      <div class="feature-copy reveal">
+        <span class="f-num">7 of 7</span>
+        <h2>Cancellations fill themselves.</h2>
+        <p class="lede">When someone cancels, the slot goes straight to your waitlist by text. First to reply gets it. A gap that used to cost you $95 is booked again before you've finished your coffee.</p>
+        <ul class="how">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Automatic waitlist.</b> Clients join it from your site when their day is full.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>First yes wins.</b> Nobody double books, everyone else is told kindly.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#2F4A3F" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#2F4A3F" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Zero effort.</b> You find out when it's already filled.</span></li>
+        </ul>
+      </div>
+      <div class="demo-stage reveal d1">
+        <div class="demo-panel">
+          <div class="demo-label">Thursday</div>
+          <div class="sched">
+            <div class="sched-row"><span class="t">9:00</span><span class="who">Luna<small>Maltese, full groom</small></span><span class="status ok">Confirmed</span></div>
+            <div class="sched-row" id="wlRow"><span class="t">11:00</span><span class="who" id="wlWho">Coco<small>Poodle, full groom</small></span><span class="status ok" id="wlStatus">Confirmed</span></div>
+            <div class="sched-row"><span class="t">2:00</span><span class="who">Ted<small>Groodle, wash and tidy</small></span><span class="status ok">Confirmed</span></div>
+          </div>
+          <button class="btn btn-primary" id="wlGo" style="justify-self:start">Coco cancels</button>
+          <p class="tiny">The phone shows Jess, who is on your waitlist.</p>
+        </div>
+        <div id="phoneWaitlist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="f-end" style="padding-top:20px">
+    <div class="wrap">
+      <div class="final reveal">
+        <h2>Now see it all on a real site.</h2>
+        <p class="lede">Paws &amp; Co is a complete example salon website. Book a groom the way a client would and see every message it schedules.</p>
+        <a class="btn btn-soft magnetic" href="../demo/">Open the Paws &amp; Co site
+          <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Groomhaus. Websites for dog groomers, made in Sydney.</span>
+    <span><a href="../">Home</a> &nbsp; <a href="../demo/">Example site</a> &nbsp; <a href="mailto:hello@groomhaus.com.au">hello@groomhaus.com.au</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/phone.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/features.js"></script>
+</body>
+</html>
