@@ -72,11 +72,15 @@
     var oy = $('openYoursText'); if (oy) oy.textContent = named ? 'Open ' + poss(n) + ' website' : 'Open the full example site';
     document.querySelectorAll('[data-salon-link]').forEach(function (el) { el.href = demoUrl(); });
     var fx = $('floatEx'); if (fx && named) fx.lastChild.nodeValue = ' See ' + poss(n) + ' website';
-    var ch = $('contactH'); if (ch) ch.textContent = named ? 'Let’s get ' + n + ' booked solid.' : 'First time? Send Oscar a text.';
+    var ch = $('contactH'); if (ch) ch.textContent = named ? 'Let’s talk about ' + n + '.' : 'Let’s talk about your salon.';
     var body = named ? 'Hi Oscar, I run ' + n + (SAL.suburb ? ' in ' + SAL.suburb : '') + ' and I’d love a website like the example.' : 'Hi Oscar, I run a grooming salon and I’m interested in a website.';
     document.querySelectorAll('[data-salon-sms]').forEach(function (el) { el.href = 'sms:' + CONTACT.phoneDigits + '?&body=' + encodeURIComponent(body); });
     var sl = $('spLogo'); if (sl && named) sl.textContent = n;
     renameFrame($('exFrame')); renameFrame($('baFrame'));
+    document.querySelectorAll('[data-salon-slug]').forEach(function (el) { el.textContent = slug().replace('.com.au', ''); });
+    document.querySelectorAll('[data-admin-link]').forEach(function (el) { el.href = 'admin/index.html' + (named ? '?salon=' + encodeURIComponent(n) : ''); });
+    var af = $('adminFrame');
+    if (af) { try { var aw = af.contentWindow; if (aw && aw.document && aw.document.getElementById('salName')) { aw.document.getElementById('salName').textContent = n; aw.document.getElementById('salInit').textContent = initials(); } } catch (e) {} }
   };
   ['exFrame', 'baFrame'].forEach(function (id) { var f = $(id); if (f) f.addEventListener('load', function () { renameFrame(f); }); });
   var sn = $('salName'), ss = $('salSub');
@@ -267,59 +271,6 @@
     }, { threshold: 0.3 }).observe(feed);
   }
 
-  /* ---------- admin ---------- */
-  var aTabs = document.querySelectorAll('.admin-tab');
-  aTabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      aTabs.forEach(function (x) { x.classList.toggle('on', x === t); });
-      document.querySelectorAll('.admin-view').forEach(function (v) { v.classList.toggle('on', v.dataset.view === t.dataset.view); });
-    });
-  });
-  document.querySelectorAll('[data-toast]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var old = b.textContent; b.textContent = b.dataset.toast + ' ✓';
-      setTimeout(function () { b.textContent = old; }, 1800);
-    });
-  });
-  var readyBtn = document.querySelector('[data-ready]');
-  if (readyBtn) readyBtn.addEventListener('click', function () {
-    readyBtn.textContent = 'Photo sent to Sarah';
-    readyBtn.className = 'state'; readyBtn.disabled = true;
-  });
-  var waiting = 2;
-  document.querySelectorAll('[data-reply]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var out = b.parentNode.querySelector('.reply-out');
-      out.textContent = 'You replied: ' + b.dataset.reply;
-      var tag = document.createElement('span'); tag.className = 'state'; tag.textContent = 'Replied';
-      b.parentNode.replaceChild(tag, b);
-      waiting--;
-      $('revSub').textContent = waiting ? waiting + ' waiting for a reply' : 'All caught up';
-      var c = document.querySelector('.admin-tab[data-view="reviews"] .count');
-      if (c) { if (waiting) c.textContent = waiting; else c.remove(); }
-    });
-  });
-  var saved = $('savedNote'), savedT;
-  function save() { saved.classList.add('show'); clearTimeout(savedT); savedT = setTimeout(function () { saved.classList.remove('show'); }, 1600); }
-  var edHead = $('edHead');
-  if (edHead) {
-    edHead.addEventListener('input', function () { $('pvHead').textContent = edHead.value || ' '; save(); });
-    $('edPrice').addEventListener('input', function (e) {
-      var v = e.target.value.replace(/\D/g, ''); e.target.value = v;
-      $('pvPrice').textContent = '$' + (v || '0'); save();
-    });
-    $('edPhotos').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      $('pvImg').src = b.dataset.src; save();
-    });
-    $('edSwatches').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      $('pvBtn').style.background = b.dataset.c; save();
-    });
-  }
-
   /* ---------- customisation preview ---------- */
   var STYLES = {
     sweet:   { c1: '#3B2A24', c2: '#F7DCD3', bg: '#FFF9F5', rad: '26px', font: "'Young Serif', Georgia, serif", logo: 'Paws &amp; Co', head: 'Fresh, fluffy and so loved.', img: 'photo-1709777571247-39ad71a2d86e' },
@@ -340,17 +291,29 @@
     });
   });
 
-  /* ---------- missed calls, as a sentence ---------- */
+  /* ---------- missed calls calculator ---------- */
   var money = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
+  var fill = function (r) { r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); };
+  var rC = $('rCalls'), rP = $('rPrice'), rL = $('rLost');
+  var shown = 0, target = 0, raf = null;
+  var animate = function () {
+    shown += (target - shown) * (reduce ? 1 : 0.18);
+    if (Math.abs(target - shown) < 0.5) shown = target;
+    $('calcWeek').textContent = money(shown);
+    raf = shown === target ? null : requestAnimationFrame(animate);
+  };
   var calc = function () {
-    var calls = parseInt(pickVal('calls'), 10), price = parseInt(pickVal('price').replace(/\D/g, ''), 10), lost = parseInt(pickVal('lost'), 10);
-    var week = calls * lost / 10 * price;
-    $('calcWeek').textContent = money(week);
+    [rC, rP, rL].forEach(fill);
+    var calls = +rC.value, price = +rP.value, lost = +rL.value;
+    $('oCalls').textContent = calls; $('oPrice').textContent = '$' + price; $('oLost').textContent = lost + ' in 10';
+    var weekJobs = calls * lost / 10, week = weekJobs * price;
     $('calcMonth').textContent = money(week * 4.33);
+    $('calcJobs').textContent = Math.round(weekJobs * 4.33);
     var need = Math.max(1, Math.ceil(57 / price));
     $('calcPay').textContent = need === 1 ? 'one saved booking' : need + ' saved bookings';
+    target = week; if (!raf) raf = requestAnimationFrame(animate);
   };
-  if ($('calcWeek')) { ['calls', 'price', 'lost'].forEach(function (k) { onPick(k, calc); }); calc(); }
+  if (rC) { [rC, rP, rL].forEach(function (r) { r.addEventListener('input', calc); }); calc(); }
 
   var vs = $('vsRows');
   if (vs) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { vs.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(vs);
@@ -372,7 +335,7 @@
   var bill = $('bill');
   if (bill) {
     var prices = document.querySelectorAll('.plan-price b');
-    var count = function (el, to) {
+    var countTo = function (el, to) {
       var from = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0, t0 = null;
       if (reduce) { el.textContent = '$' + to; return; }
       var tick = function (ts) {
@@ -388,7 +351,7 @@
       var mode = b.dataset.bill;
       bill.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
       prices.forEach(function (el) {
-        count(el, +el.dataset[mode]);
+        countTo(el, +el.dataset[mode]);
         var plan = el.closest('.plan');
         plan.querySelector('[data-unit]').textContent = mode === 'month' ? 'a month' : 'a week';
         var bl = plan.querySelector('.plan-billed'); bl.textContent = bl.getAttribute('data-billed-' + mode);
@@ -398,63 +361,73 @@
 
   /* ---------- ownership ---------- */
   var OWN = {
-    'I stay on a plan': { off: false, word: 'Running',
+    'I stay on a plan': { auto: 'Running', support: 'Running',
       t: 'Everything runs in the background, and Oscar is a text away for any change.',
       f: 'Nothing is bought in our name. Your domain is about $20 a year, paid by you, and your hosting is free.' },
-    'I stop paying': { off: true, word: 'Switches off',
+    'I stop paying': { auto: 'Switches off', support: 'Ends',
       t: 'Give 30 days’ notice and your website stays online as a standard site at no cost, with every page, photo, price and contact detail.',
-      f: 'Want booking and texts back later? Restart a plan and they switch straight back on.' },
-    'Newman Agency closes': { off: true, word: 'Switches off',
-      t: 'Your site stays live and fully yours. You get every file and login, and Newman Agency is no longer involved.',
-      f: 'To keep booking and texts running, ask about a one-off buyout. We move them into your own accounts and you pay those providers directly.' }
+      f: 'Want booking and texts back later? Restart a plan, or ask about a one-off handover so you can run them yourself.' },
+    'Newman Agency closes': { auto: 'Keeps running', support: 'Ends',
+      t: 'Your site, booking and texts keep running, because they already sit in accounts in your name. You get every login and file, and Newman Agency is no longer involved.',
+      f: 'Any paid service, like text messages, is billed to you directly at cost. You’re free to hire anyone else to look after it.' }
   };
   var ownSet = function (v) {
     var o = OWN[v]; if (!o) return;
     $('ownText').textContent = o.t; $('ownFoot').textContent = o.f;
-    $('ownList').querySelectorAll('li').forEach(function (li, i) {
-      if (li.hasAttribute('data-keep')) return;
-      setTimeout(function () { li.classList.toggle('off', o.off); li.querySelector('em').textContent = o.word; }, (i - 4) * 70);
+    $('ownList').querySelectorAll('li[data-k]').forEach(function (li, i) {
+      var word = o[li.getAttribute('data-k')];
+      setTimeout(function () {
+        li.classList.toggle('off', word === 'Switches off' || word === 'Ends');
+        li.querySelector('em').textContent = word;
+      }, i * 70);
     });
   };
   if ($('ownList')) { onPick('own', ownSet); ownSet(pickVal('own')); }
-
 
   /* ---------- before and after ---------- */
   var ba = $('ba'), baR = $('baRange'), old = document.querySelector('.old');
   var scaleOld = function () { if (old) old.style.transform = 'scale(' + (old.parentNode.clientWidth / 1280) + ')'; };
   scaleOld(); window.addEventListener('resize', scaleOld);
   if (ba && baR) {
-    var setX = function (v) { ba.style.setProperty('--x', v + '%'); };
-    baR.addEventListener('input', function () { setX(baR.value); });
-    baR.addEventListener('pointerdown', function () { ba.classList.add('drag'); hinted = true; });
-    window.addEventListener('pointerup', function () { ba.classList.remove('drag'); });
-    var hinted = false;
+    var setX = function (v) { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--x', v + '%'); baR.value = v; };
+    var hinted = false, dragging = false;
+    var fromEvent = function (e) { var r = ba.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); };
+    ba.addEventListener('pointerdown', function (e) {
+      dragging = true; hinted = true; ba.classList.add('drag');
+      try { ba.setPointerCapture(e.pointerId); } catch (err) {}
+      fromEvent(e); e.preventDefault();
+    });
+    ba.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    var stop = function () { dragging = false; ba.classList.remove('drag'); };
+    ba.addEventListener('pointerup', stop); ba.addEventListener('pointercancel', stop); ba.addEventListener('lostpointercapture', stop);
+    baR.addEventListener('input', function () { hinted = true; setX(+baR.value); });
     if (!reduce) new IntersectionObserver(function (es, o) {
-      if (!es[0].isIntersecting || hinted) return; o.disconnect(); hinted = true;
+      if (!es[0].isIntersecting || hinted) return; o.disconnect();
       var keys = [[0, 50], [700, 74], [1500, 30], [2300, 50]], t0 = null;
       var ease = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
       var run = function (ts) {
+        if (hinted) return;
         if (!t0) t0 = ts; var t = ts - t0, i = 1;
         while (i < keys.length - 1 && t > keys[i][0]) i++;
         var a = keys[i - 1], b = keys[i], k = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0])));
-        var v = a[1] + (b[1] - a[1]) * ease(k); setX(v); baR.value = v;
-        if (t < keys[keys.length - 1][0] && !ba.classList.contains('drag')) requestAnimationFrame(run);
+        setX(a[1] + (b[1] - a[1]) * ease(k));
+        if (t < keys[keys.length - 1][0]) requestAnimationFrame(run);
       };
       setTimeout(function () { requestAnimationFrame(run); }, 400);
-    }, { threshold: 0.6 }).observe(ba);
+    }, { threshold: 0.5 }).observe(ba);
   }
 
   /* ---------- how it works: the line fills as you scroll ---------- */
-  var steps = $('steps');
-  if (steps) {
-    var lis = steps.querySelectorAll('li');
+  var howSteps = $('steps');
+  if (howSteps) {
+    var lis = howSteps.querySelectorAll('li');
     var stepTick = function () {
-      var r = steps.getBoundingClientRect(), vh = window.innerHeight;
-      var vertical = getComputedStyle(steps).gridTemplateColumns.split(' ').length === 1;
+      var r = howSteps.getBoundingClientRect(), vh = window.innerHeight;
+      var vertical = getComputedStyle(howSteps).gridTemplateColumns.split(' ').length === 1;
       var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.15)));
-      steps.style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      howSteps.style.setProperty('--p', (p * 100).toFixed(1) + '%');
       lis.forEach(function (li) {
-        var at = vertical ? li.offsetTop / steps.clientHeight : li.offsetLeft / steps.clientWidth;
+        var at = vertical ? li.offsetTop / howSteps.clientHeight : li.offsetLeft / howSteps.clientWidth;
         li.classList.toggle('done', p >= at - 0.001);
       });
     };

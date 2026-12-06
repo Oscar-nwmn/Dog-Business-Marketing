@@ -192,17 +192,31 @@
                 <select class="input" id="dogBreed">
                   <option value="">Choose a breed</option>
                   <option data-w="6" data-s="m">Cavoodle</option>
+                  <option data-w="6" data-s="l">Groodle</option>
+                  <option data-w="6" data-s="l">Labradoodle</option>
+                  <option data-w="6" data-s="m">Spoodle</option>
                   <option data-w="5" data-s="s">Poodle (toy or mini)</option>
-                  <option data-w="6" data-s="l">Groodle or Labradoodle</option>
+                  <option data-w="5" data-s="l">Poodle (standard)</option>
                   <option data-w="5" data-s="s">Maltese</option>
+                  <option data-w="5" data-s="s">Maltese Shih Tzu</option>
                   <option data-w="5" data-s="s">Shih Tzu</option>
+                  <option data-w="5" data-s="s">Bichon Frise</option>
                   <option data-w="6" data-s="m">Schnauzer</option>
+                  <option data-w="6" data-s="m">Cocker Spaniel</option>
+                  <option data-w="6" data-s="s">Pomeranian</option>
+                  <option data-w="6" data-s="s">West Highland Terrier</option>
                   <option data-w="8" data-s="l">Golden Retriever</option>
                   <option data-w="8" data-s="m">Border Collie</option>
+                  <option data-w="8" data-s="l">Samoyed</option>
+                  <option data-w="8" data-s="l">Siberian Husky</option>
                   <option data-w="10" data-s="l">Labrador</option>
-                  <option data-w="6" data-s="m">Mixed or other</option>
+                  <option data-w="10" data-s="m">Staffy</option>
+                  <option data-w="8" data-s="s">Dachshund</option>
+                  <option data-w="6" data-s="m">Mixed breed</option>
+                  <option value="__other" data-w="6">Other, I'll type it in</option>
                 </select>
               </div>
+              <div class="field full" id="breedOtherWrap" hidden><label for="dogBreedOther">Type your dog's breed</label><input class="input" id="dogBreedOther" placeholder="For example, Lagotto Romagnolo or Jack Russell cross" maxlength="40" autocomplete="off"></div>
               <div class="field full"><label>Size</label>
                 <div class="opt-grid" id="optSize" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
                   <button class="opt" type="button" data-size="s"><b>Small</b><span>Up to 10kg</span></button>
@@ -217,6 +231,24 @@
                   <button class="opt" type="button"><b>A bit nervous</b><span>Needs extra time</span></button>
                   <button class="opt" type="button"><b>First groom</b><span>Never been before</span></button>
                 </div>
+              </div>
+              <div class="field full"><label>The cut you'd like</label>
+                <div class="opt-grid" id="optCut" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+                  <button class="opt on" type="button" data-cut="Not sure yet"><b>Not sure yet</b><span>We'll chat at drop off</span></button>
+                  <button class="opt" type="button" data-cut="Teddy bear"><b>Teddy bear</b><span>Round face, even body</span></button>
+                  <button class="opt" type="button" data-cut="Puppy cut"><b>Puppy cut</b><span>One length all over</span></button>
+                  <button class="opt" type="button" data-cut="Lion cut"><b>Lion cut</b><span>Short body, full mane</span></button>
+                  <button class="opt" type="button" data-cut="Lamb cut"><b>Lamb cut</b><span>Short body, fuller legs</span></button>
+                  <button class="opt" type="button" data-cut="Kennel cut"><b>Kennel cut</b><span>Short and easy care</span></button>
+                  <button class="opt" type="button" data-cut="Summer shave"><b>Summer shave</b><span>Very short for the heat</span></button>
+                  <button class="opt" type="button" data-cut="Breed standard"><b>Breed standard</b><span>The classic look</span></button>
+                  <button class="opt" type="button" data-cut="Schnauzer cut"><b>Schnauzer cut</b><span>Skirt and eyebrows</span></button>
+                  <button class="opt" type="button" data-cut="Top knot"><b>Top knot</b><span>Hair tied up on top</span></button>
+                  <button class="opt" type="button" data-cut="Asian fusion"><b>Asian fusion</b><span>Rounded face and legs</span></button>
+                  <button class="opt" type="button" data-cut="Face, feet and bottom"><b>Face, feet and bottom</b><span>Tidy only, keep length</span></button>
+                  <button class="opt" type="button" data-cut="Other"><b>Other</b><span>I'll describe it</span></button>
+                </div>
+                <input class="input" id="cutOther" placeholder="Describe it, for example 10mm on the body, keep the ears long" maxlength="90" autocomplete="off" hidden style="margin-top:10px">
               </div>
               <p class="hint full" id="breedHint">We use the breed to remind you when the next groom is due.</p>
             </div>
@@ -448,7 +480,7 @@
 <!-- owner admin -->
 <div class="own-scrim" id="ownScrim"></div>
 <aside class="own" id="own" aria-label="Owner admin" aria-hidden="true">
-  <div class="own-head"><i>P&amp;C</i><div><b>Paws &amp; Co admin</b><span>What the salon owner sees</span></div><button class="g-x" type="button" id="ownClose" aria-label="Close admin">✕</button></div>
+  <div class="own-head"><i>P&amp;C</i><div><b>Paws &amp; Co admin</b><span>Quick edits. <a href="../admin/index.html" id="ownFull" target="_blank" rel="noopener">Open the full admin</a></span></div><button class="g-x" type="button" id="ownClose" aria-label="Close admin">✕</button></div>
   <div class="own-note">This is a working preview of your admin portal. Changes you make here update the site behind it.</div>
   <div class="own-tabs">
     <button class="on" type="button" data-ov="bookings">Bookings</button>

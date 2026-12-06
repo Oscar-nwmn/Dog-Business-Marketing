@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -17,6 +16,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.6" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="50" cy="50" r="44.4" fill="none" stroke="currentColor" stroke-width="0.7"/><path fill="currentColor" d="M37.07 30V69.52H43.43V70H31.21V69.52H36.56V30.48H31.21V30ZM68.79 30V30.48H63.18V70.53H62.54L36.73 30H43.37L62.69 61.08V30.48H56.42V30Z"/></symbol>
   <symbol id="mark-s" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="50" cy="50" r="42.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M36.08 28V70.86H42.95V72H28.86V70.86H34.87V29.14H28.86V28ZM71.14 28V29.14H64.96V72.59H63.37L35.23 28H43.38L63.78 60.89V29.14H57.06V28Z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" fill="none"/></symbol>
 </svg>
 
@@ -234,97 +234,16 @@
   <!-- ADMIN -->
   <section class="stone" id="admin">
     <div class="wrap">
-      <h2>Change anything yourself.</h2>
-      <p class="body">Every site comes with its own admin, and this one works. Send Bella's ready photo, reply to a review, or edit the homepage and watch it change.</p>
-
-      <div class="admin">
-        <aside class="admin-side" role="tablist">
-          <div class="admin-brand"><i data-salon-init>P&amp;C</i><span data-salon-name>Paws &amp; Co</span></div>
-          <button class="admin-tab on" data-view="today"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>Bookings<span class="count">6</span></button>
-          <button class="admin-tab" data-view="clients"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 010 7M21 20c0-2.6-1.6-4.8-4-5.6" stroke="currentColor" stroke-width="1.6"/></svg>Clients and dogs</button>
-          <button class="admin-tab" data-view="payments"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="1.6"/></svg>Payments</button>
-          <button class="admin-tab" data-view="reviews"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4l2.5 5 5.5.8-4 3.9 1 5.5L12 16.6 7 19.2l1-5.5-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Reviews<span class="count">2</span></button>
-          <button class="admin-tab" data-view="website"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20l4-1 11-11-3-3L5 16z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Edit website</button>
-        </aside>
-        <div class="admin-main">
-          <div class="admin-view on" data-view="today">
-            <div class="admin-top"><div><h3>Today</h3><span class="sub">Saturday, 6 grooms booked</span></div><button class="btn btn-line btn-sm" type="button" data-toast="Time blocked out">Block out time</button></div>
-            <div class="stat-row"><div class="stat"><b>6</b><span>Grooms today</span></div><div class="stat"><b>$640</b><span>Booked today</span></div><div class="stat"><b>3</b><span>New clients this week</span></div><div class="stat"><b>4.9</b><span>Google rating</span></div></div>
-            <div class="table">
-              <div class="trow head"><span>Time</span><span>Dog</span><span class="hide-m">Service</span><span>Status</span></div>
-              <div class="trow"><span>8:30</span><span class="who"><b>Milo</b><small>Labrador</small></span><span class="hide-m">Wash and tidy</span><span class="state">Picked up</span></div>
-              <div class="trow"><span>10:30</span><span class="who"><b>Bella</b><small>Cavoodle</small></span><span class="hide-m">Full groom and nails</span><span><button class="state-btn" type="button" data-ready>Send ready photo</button></span></div>
-              <div class="trow"><span>11:00</span><span class="who"><b>Biscuit</b><small>Spoodle</small></span><span class="hide-m">Full groom</span><span class="state">From the waitlist</span></div>
-              <div class="trow"><span>1:00</span><span class="who"><b>Archie</b><small>Schnauzer</small></span><span class="hide-m">Hand strip</span><span class="state">Confirmed</span></div>
-              <div class="trow"><span>3:00</span><span class="who"><b>Luna</b><small>Maltese</small></span><span class="hide-m">Puppy intro</span><span class="state warm">New client</span></div>
-            </div>
-          </div>
-          <div class="admin-view" data-view="clients">
-            <div class="admin-top"><div><h3>Clients and dogs</h3><span class="sub">214 dogs, 187 owners</span></div><button class="btn btn-line btn-sm" type="button" data-toast="Client list exported">Export list</button></div>
-            <div class="table">
-              <div class="trow head"><span>Dog</span><span>Owner</span><span class="hide-m">Last groom</span><span>Next due</span></div>
-              <div class="trow"><span><b>Bella</b></span><span class="who"><b>Sarah K.</b><small>Cavoodle, every 6 weeks</small></span><span class="hide-m">2 Nov</span><span class="state">Booked</span></div>
-              <div class="trow"><span><b>Ted</b></span><span class="who"><b>Mia L.</b><small>Groodle, every 6 weeks</small></span><span class="hide-m">20 Oct</span><span class="state warm">Reminder sent</span></div>
-              <div class="trow"><span><b>Coco</b></span><span class="who"><b>James R.</b><small>Poodle, every 5 weeks</small></span><span class="hide-m">8 Nov</span><span class="state">13 Dec</span></div>
-              <div class="trow"><span><b>Rex</b></span><span class="who"><b>Ali M.</b><small>Border Collie, every 8 weeks</small></span><span class="hide-m">12 Aug</span><span class="state red">Win-back sent</span></div>
-              <div class="trow"><span><b>Pip</b></span><span class="who"><b>Jo T.</b><small>Shih Tzu, every 5 weeks</small></span><span class="hide-m">15 Nov</span><span class="state">20 Dec</span></div>
-            </div>
-          </div>
-          <div class="admin-view" data-view="payments">
-            <div class="admin-top"><div><h3>Payments</h3><span class="sub">This week</span></div><button class="btn btn-line btn-sm" type="button" data-toast="Payment link sent">Send payment link</button></div>
-            <div class="stat-row"><div class="stat"><b>$2,140</b><span>Taken this week</span></div><div class="stat"><b>$180</b><span>Deposits held</span></div><div class="stat"><b>$64</b><span>Tips</span></div><div class="stat"><b>0</b><span>Unpaid</span></div></div>
-            <div class="table">
-              <div class="trow head"><span>Day</span><span>Client</span><span class="hide-m">For</span><span>Amount</span></div>
-              <div class="trow"><span>Sat</span><span class="who"><b>Sarah K.</b><small>Card, paid on pickup</small></span><span class="hide-m">Bella, full groom</span><span><b>$110</b></span></div>
-              <div class="trow"><span>Sat</span><span class="who"><b>Priya S.</b><small>Deposit, online</small></span><span class="hide-m">Luna, puppy intro</span><span><b>$20</b></span></div>
-              <div class="trow"><span>Fri</span><span class="who"><b>James R.</b><small>Card plus $10 tip</small></span><span class="hide-m">Coco, full groom</span><span><b>$105</b></span></div>
-              <div class="trow"><span>Fri</span><span class="who"><b>Mia L.</b><small>Gift card</small></span><span class="hide-m">Ted, wash and tidy</span><span><b>$65</b></span></div>
-            </div>
-          </div>
-          <div class="admin-view" data-view="reviews">
-            <div class="admin-top"><div><h3>Reviews</h3><span class="sub" id="revSub">2 waiting for a reply</span></div></div>
-            <div class="table">
-              <div class="trow" style="grid-template-columns:1fr auto"><span class="who"><b>Sarah K. <span class="stars">★★★★★</span></b><small>"Bella came home looking like a show dog. The photo text made my day!"</small><span class="reply-out" style="display:block;margin-top:6px;font-size:.88rem;color:#2E7D4F"></span></span><button class="btn btn-ink btn-sm" type="button" data-reply="Thanks so much Sarah! Bella was a total angel. See you both in six weeks.">Reply</button></div>
-              <div class="trow" style="grid-template-columns:1fr auto"><span class="who"><b>Tom W. <span class="stars">★★★★★</span></b><small>"So easy to book online at night. Rex was calm and happy at pickup."</small><span class="reply-out" style="display:block;margin-top:6px;font-size:.88rem;color:#2E7D4F"></span></span><button class="btn btn-ink btn-sm" type="button" data-reply="Thank you Tom! Rex is always welcome. Give him a scratch from us.">Reply</button></div>
-              <div class="trow" style="grid-template-columns:1fr auto"><span class="who"><b>Ana P. <span class="stars">★★★★★</span></b><small>"Lovely team, Pip's coat has never looked better."</small><span style="display:block;margin-top:6px;font-size:.88rem;color:#2E7D4F">You replied: Thank you Ana, Pip is a gem!</span></span><span class="state">Replied</span></div>
-            </div>
-          </div>
-          <div class="admin-view" data-view="website">
-            <div class="admin-top"><div><h3>Edit your website</h3><span class="sub">Changes go live the moment you make them</span></div><span class="saved" id="savedNote">Saved and live</span></div>
-            <div class="editor">
-              <div class="ed-fields">
-                <div class="ed-field"><label for="edHead">Homepage headline</label><input id="edHead" value="Gentle grooming for much loved dogs." maxlength="60"></div>
-                <div class="ed-field"><label>Homepage photo</label>
-                  <div class="ed-photos" id="edPhotos">
-                    <button class="on" type="button" data-src="https://images.unsplash.com/photo-1709777571247-39ad71a2d86e?auto=format&fit=crop&w=700&q=75"><img src="https://images.unsplash.com/photo-1709777571247-39ad71a2d86e?auto=format&fit=crop&w=160&q=60" alt="White dog on pink"></button>
-                    <button type="button" data-src="https://images.unsplash.com/photo-1594592237655-9f7e51330b93?auto=format&fit=crop&w=700&q=75"><img src="https://images.unsplash.com/photo-1594592237655-9f7e51330b93?auto=format&fit=crop&w=160&q=60" alt="Golden retriever"></button>
-                    <button type="button" data-src="https://images.unsplash.com/photo-1611173622933-91942d394b04?auto=format&fit=crop&w=700&q=75"><img src="https://images.unsplash.com/photo-1611173622933-91942d394b04?auto=format&fit=crop&w=160&q=60" alt="Pomeranian in a towel"></button>
-                    <button type="button" data-src="https://images.unsplash.com/photo-1625277743460-43716b93507a?auto=format&fit=crop&w=700&q=75"><img src="https://images.unsplash.com/photo-1625277743460-43716b93507a?auto=format&fit=crop&w=160&q=60" alt="Black poodle"></button>
-                  </div>
-                </div>
-                <div class="ed-field"><label for="edPrice">Full groom price ($)</label><input id="edPrice" value="95" inputmode="numeric" maxlength="4"></div>
-                <div class="ed-field"><label>Button colour</label>
-                  <div class="ed-swatches" id="edSwatches">
-                    <button class="on" type="button" style="background:#3B2A24" data-c="#3B2A24" aria-label="Cocoa"></button>
-                    <button type="button" style="background:#173528" data-c="#173528" aria-label="Green"></button>
-                    <button type="button" style="background:#D2361F" data-c="#D2361F" aria-label="Red"></button>
-                    <button type="button" style="background:#24506A" data-c="#24506A" aria-label="Blue"></button>
-                  </div>
-                </div>
-              </div>
-              <div class="ed-preview" aria-label="Live preview">
-                <div class="pv-hero"><img id="pvImg" src="https://images.unsplash.com/photo-1709777571247-39ad71a2d86e?auto=format&fit=crop&w=700&q=75" alt=""><div class="pv-text"><b id="pvHead">Gentle grooming for much loved dogs.</b><span class="pv-btn" id="pvBtn" style="background:#3B2A24">Book online</span></div></div>
-                <div class="pv-body"><div class="pv-price"><span>Wash and tidy</span><b>$65</b></div><div class="pv-price"><span>Full groom</span><b id="pvPrice">$95</b></div><div class="pv-price" style="box-shadow:none"><span>Puppy intro</span><b>$50</b></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <h2>Your admin. Click around, it all works.</h2>
+      <p class="body">This is the owner's side of every site. See today's dogs with their cuts, allergies and notes, book a client in, close the salon for Christmas, and check how the year is tracking.</p>
+      <div class="admin-frame">
+        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b data-salon-slug>pawsandco</b>.com.au/admin</span><a class="admin-full" href="admin/index.html" data-admin-link target="_blank" rel="noopener">Open full screen</a></div>
+        <iframe id="adminFrame" src="admin/index.html?embed=1" title="Salon owner admin, working example" loading="lazy"></iframe>
       </div>
-
       <div class="admin-note">
-        <p><b>Photos, prices and hours.</b> Change them in seconds, or block out a week off.</p>
-        <p><b>Bookings and payments.</b> Move or cancel a booking, take a deposit, send a payment link.</p>
-        <p><b>Rather not do it yourself?</b> Text Oscar what you want changed and it's done.</p>
+        <p><b>Every booking, clearly laid out.</b> Times, groomer, the cut they asked for, allergies and care notes, all in one tap.</p>
+        <p><b>Close for a holiday in seconds.</b> Pick the dates, and booked clients get a text to choose a new time.</p>
+        <p><b>Know how you're going.</b> Income by month against last year, returning clients, busiest times and top services.</p>
       </div>
     </div>
   </section>
@@ -354,8 +273,22 @@
   <section class="stone" id="calculator">
     <div class="wrap">
       <h2>What a missed call really costs.</h2>
-      <p class="sentence" style="margin-top:40px">I miss about <button class="pick" type="button" data-pick="calls" data-options="2|4|6|8|10|15|20">6</button> calls a week. My average groom is <button class="pick" type="button" data-pick="price" data-options="$60|$75|$90|$110|$130|$150">$90</button>, and <button class="pick" type="button" data-pick="lost" data-options="2 in 10|3 in 10|4 in 10|5 in 10|6 in 10">4 in 10</button> of those callers book somewhere else. That's <span class="out" id="calcWeek">$216</span> a week, or <span class="out" id="calcMonth">$935</span> a month, walking out the door.</p>
-      <p class="small-print">The Growth plan is $57 a week, so it pays for itself with <span id="calcPay">one saved booking</span>. This is an estimate using your numbers, not a promise.</p>
+      <p class="body">You can't answer with clippers in your hand. Move the sliders to match your salon.</p>
+      <div class="calc">
+        <div class="calc-inputs">
+          <div class="range"><div class="range-top"><label for="rCalls">Calls you miss each week</label><output id="oCalls">6</output></div><input type="range" id="rCalls" min="0" max="30" value="6"></div>
+          <div class="range"><div class="range-top"><label for="rPrice">Your average groom</label><output id="oPrice">$90</output></div><input type="range" id="rPrice" min="40" max="200" step="5" value="90"></div>
+          <div class="range"><div class="range-top"><label for="rLost">Missed callers who book elsewhere</label><output id="oLost">4 in 10</output></div><input type="range" id="rLost" min="1" max="10" value="4"></div>
+        </div>
+        <div class="calc-out">
+          <div><div class="calc-label">Walking out the door</div><div class="calc-big"><span id="calcWeek">$216</span><small>a week</small></div></div>
+          <div class="calc-sub">
+            <div>That's about <b id="calcMonth">$935</b> a month, or <b id="calcJobs">10</b> grooms that never reach your book.</div>
+            <div>The Growth plan is <b>$57 a week</b>, so it pays for itself with <b id="calcPay">one saved booking</b>.</div>
+          </div>
+        </div>
+      </div>
+      <p class="small-print">An estimate using your numbers, not a promise of results.</p>
 
       <div class="vs">
         <div>
@@ -392,51 +325,28 @@
       <div class="price-top">
         <div>
           <h2>Less than one groom a week.</h2>
-          <p class="body">Billed monthly. No lock-in contract, and you can change plans or cancel any month.</p>
+          <p class="body">Billed monthly. No lock-in contract, and you can change plans or cancel any month. <a class="link" href="terms/index.html">Read the terms</a>.</p>
         </div>
         <div class="bill" id="bill" role="group" aria-label="Show prices"><span>Show prices</span><button type="button" class="on" data-bill="week">weekly</button><button type="button" data-bill="month">monthly</button></div>
       </div>
 
       <div class="plans">
         <article class="plan">
-          <h3 class="plan-name">Essentials</h3>
+          <div class="plan-top"><h3 class="plan-name">Essentials</h3></div>
           <div class="plan-price"><b data-week="34" data-month="149">$34</b><span data-unit>a week</span></div>
           <p class="plan-billed" data-billed-week="Billed monthly at $149." data-billed-month="That works out to about $34 a week.">Billed monthly at $149.</p>
           <p class="plan-for">Everything a solo groomer needs to keep the book full. Less than one bath and tidy a week.</p>
-          <ul>
-            <li>Your custom website, hosted and kept secure</li>
-            <li>Online booking around the clock</li>
-            <li>Dog profiles and new client forms</li>
-            <li>Add-ons at checkout</li>
-            <li>Booking confirmations and day-before reminders</li>
-            <li>Pickup photo texts</li>
-            <li>Rebooking reminders timed to each breed</li>
-            <li>Google review requests after every visit</li>
-            <li>Your reviews shown on your site</li>
-            <li>Your own admin</li>
-          </ul>
-          <div class="human"><svg><use href="#mark-s"/></svg><span><b>Real human support, always.</b>Text Oscar any time. He'll refine your website whenever you ask.</span></div>
+          <ul class="ticks"><li><svg class="check"><use href="#tick"/></svg><span>Your custom website, hosted and kept secure</span></li><li><svg class="check"><use href="#tick"/></svg><span>Online booking around the clock</span></li><li><svg class="check"><use href="#tick"/></svg><span>Dog profiles and new client forms</span></li><li><svg class="check"><use href="#tick"/></svg><span>Add-ons at checkout</span></li><li><svg class="check"><use href="#tick"/></svg><span>Booking confirmations and day-before reminders</span></li><li><svg class="check"><use href="#tick"/></svg><span>Pickup photo texts</span></li><li><svg class="check"><use href="#tick"/></svg><span>Rebooking reminders timed to each breed</span></li><li><svg class="check"><use href="#tick"/></svg><span>Google review requests after every visit</span></li><li><svg class="check"><use href="#tick"/></svg><span>Your reviews shown on your site</span></li><li><svg class="check"><use href="#tick"/></svg><span>Your own admin, with bookings, clients and insights</span></li></ul>
+          <div class="human"><svg class="hm"><use href="#mark-s"/></svg><span><b>Real human support, always.</b>Text Oscar any time. He'll refine your website whenever you ask.</span></div>
           <a class="btn btn-ink" href="#contact">Start with Essentials</a>
         </article>
-
-        <article class="plan">
-          <h3 class="plan-name">Growth <em>Most salons pick this</em></h3>
+        <article class="plan best">
+          <div class="plan-top"><h3 class="plan-name">Growth</h3><span class="plan-flag">Most popular</span></div>
           <div class="plan-price"><b data-week="57" data-month="249">$57</b><span data-unit>a week</span></div>
           <p class="plan-billed" data-billed-week="Billed monthly at $249." data-billed-month="That works out to about $57 a week.">Billed monthly at $249.</p>
           <p class="plan-for">For busy salons that want every slot filled. About the price of one full groom a week.</p>
-          <ul>
-            <li class="lead">Everything in Essentials, plus</li>
-            <li>Missed calls get a booking link within seconds</li>
-            <li>A waitlist that fills cancellations for you</li>
-            <li>Win-back texts for clients you haven't seen in a while</li>
-            <li>Birthday texts with a treat offer</li>
-            <li>Deposits for new clients or past no-shows</li>
-            <li>Online card payments and tipping</li>
-            <li>Gift cards sold on your site</li>
-            <li>A monthly report on bookings, reviews and saved calls</li>
-            <li>Seasonal campaigns, and changes usually done the same day</li>
-          </ul>
-          <div class="human"><svg><use href="#mark-s"/></svg><span><b>Real human support, always.</b>Text Oscar any time. He'll refine your website whenever you ask.</span></div>
+          <ul class="ticks"><li class="lead"><span>Everything in Essentials, plus</span></li><li><svg class="check"><use href="#tick"/></svg><span>Missed calls get a booking link within seconds</span></li><li><svg class="check"><use href="#tick"/></svg><span>A waitlist that fills cancellations for you</span></li><li><svg class="check"><use href="#tick"/></svg><span>Win-back texts for clients you haven't seen in a while</span></li><li><svg class="check"><use href="#tick"/></svg><span>Birthday texts with a treat offer</span></li><li><svg class="check"><use href="#tick"/></svg><span>Deposits for new clients or past no-shows</span></li><li><svg class="check"><use href="#tick"/></svg><span>Online card payments and tipping</span></li><li><svg class="check"><use href="#tick"/></svg><span>Gift cards sold on your site</span></li><li><svg class="check"><use href="#tick"/></svg><span>A monthly report on bookings, income and returning clients</span></li><li><svg class="check"><use href="#tick"/></svg><span>Seasonal campaigns, and changes usually done the same day</span></li></ul>
+          <div class="human"><svg class="hm"><use href="#mark-s"/></svg><span><b>Real human support, always.</b>Text Oscar any time. He'll refine your website whenever you ask.</span></div>
           <a class="btn btn-red magnetic" href="#contact">Choose Growth</a>
         </article>
       </div>
@@ -471,7 +381,7 @@
         <p class="body">You keep 100% ownership of your site, your domain, your photos and your client list, whatever happens.</p>
         <p class="sentence">What happens if <span style="white-space:nowrap"><button class="pick" type="button" data-pick="own" data-options="I stay on a plan|I stop paying|Newman Agency closes">I stop paying</button>?</span></p>
         <p class="own-text" id="ownText"></p>
-        <p class="own-legal">These promises are written into the short service agreement you sign before we start.</p>
+        <p class="own-legal">These promises are written into the <a href="terms/index.html">terms of service</a> you agree to before we start.</p>
       </div>
       <div>
         <ul class="own-list" id="ownList">
@@ -479,11 +389,11 @@
           <li data-keep><span>Your domain, in your name</span><em>Stays yours</em></li>
           <li data-keep><span>Hosting, in your own free account</span><em>Stays yours</em></li>
           <li data-keep><span>Photos, words and your client list</span><em>Stays yours</em></li>
-          <li><span>Online booking and the waitlist</span><em>Running</em></li>
-          <li><span>Automatic texts and reminders</span><em>Running</em></li>
-          <li><span>Review requests and missed-call texts</span><em>Running</em></li>
-          <li><span>Your admin and monthly reports</span><em>Running</em></li>
-          <li><span>Support and changes from Oscar</span><em>Running</em></li>
+          <li data-k="auto"><span>Online booking and the waitlist</span><em>Running</em></li>
+          <li data-k="auto"><span>Automatic texts and reminders</span><em>Running</em></li>
+          <li data-k="auto"><span>Review requests and missed-call texts</span><em>Running</em></li>
+          <li data-k="auto"><span>Your admin and insights</span><em>Running</em></li>
+          <li data-k="support"><span>Support and changes from Oscar</span><em>Running</em></li>
         </ul>
         <p class="own-foot" id="ownFoot"></p>
       </div>
@@ -491,23 +401,30 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap contact">
-      <div>
-        <h2 id="contactH">First time? Send Oscar a text.</h2>
-        <p class="body">Tell him a little about your salon and he'll organise a quick call at a time that suits you. No pressure.</p>
-        <a class="big-num" data-sms data-body="Hi Oscar, I run a grooming salon and I'm interested in a website." data-salon-sms href="sms:0481XXXXXX"><span data-phone-text>0481 XXX XXX</span></a>
+  <section class="stone" id="contact">
+    <div class="wrap">
+      <h2 id="contactH">Let's talk about your salon.</h2>
+      <p class="body">The easiest way to start is a text. Send Oscar a quick message and he'll set up a time to chat. Prefer email? That works too.</p>
+      <div class="contact">
+        <a class="c-card main" data-sms data-salon-sms data-body="Hi Oscar, I run a grooming salon and I'm interested in a website." href="sms:0481XXXXXX">
+          <span class="c-step">Start here</span>
+          <h3>Text Oscar</h3>
+          <p>Say hi and tell him a little about your salon. He'll text back to arrange a chat at a time that suits you.</p>
+          <span class="c-val"><span data-phone-text>0481 XXX XXX</span><svg><use href="#arrow"/></svg></span>
+        </a>
+        <a class="c-card" data-mail data-subject="A website for my grooming salon" href="mailto:hello@newmanagency.co">
+          <span class="c-step">Or</span>
+          <h3>Send an email</h3>
+          <p>Ask anything, or send a few details about your salon and what you'd like.</p>
+          <span class="c-val"><span data-email-text>hello@newmanagency.co</span><svg><use href="#arrow"/></svg></span>
+        </a>
       </div>
-      <div class="c-list">
-        <a data-tel href="tel:0481XXXXXX"><span><b>Rather talk?</b>Give Oscar a call</span><svg><use href="#arrow"/></svg></a>
-        <a data-mail data-subject="A website for my grooming salon" href="mailto:hello@newmanagency.co"><span><b>Prefer email?</b><span data-email-text>hello@newmanagency.co</span></span><svg><use href="#arrow"/></svg></a>
-        <a href="demo/index.html"><span><b>Not sure yet?</b>Click around the example site</span><svg><use href="#arrow"/></svg></a>
-      </div>
+      <p class="contact-more">Not ready to talk yet? <a class="link" href="demo/index.html" data-salon-link>Click around the example site</a> or <a class="link" href="terms/index.html">read the terms</a> first.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="stone" id="faq">
+  <section id="faq">
     <div class="wrap faq-wrap">
       <div>
         <h2>Questions groomers ask.</h2>
@@ -515,9 +432,10 @@
       </div>
       <div class="faq">
         <div class="faq-item"><button class="faq-q" aria-expanded="false">Who owns the website?<span class="faq-icon"></span></button><div class="faq-a"><div><p>You do, 100%. The website, domain, photos, words and your client list all belong to you from day one, and the site is hosted in your own account.</p></div></div></div>
-        <div class="faq-item"><button class="faq-q" aria-expanded="false">What happens if I stop paying?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Your website stays online as a standard site at no cost. The monthly extras, like online booking, automatic texts, review requests and the admin, switch off at the end of your billing month.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What happens if I stop paying?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Your website stays online as a standard site at no cost. The monthly extras, like online booking, automatic texts, review requests and the admin, switch off at the end of your 30 days' notice.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What if Newman Agency closes?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Your website, booking and texts keep running, because they sit in accounts in your name. You get every login and file, and you pay any providers directly. Support from Oscar ends, and you're free to hire anyone else.</p></div></div></div>
         <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I pay for my own domain?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Yes. It's registered in your name and paid directly to the registrar, usually about $20 a year. That's what keeps it yours no matter what.</p></div></div></div>
-        <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I keep booking and texts without a plan?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Ask about a one-off buyout. We move the booking and messaging setup into your own accounts, and you pay those providers directly from then on.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I keep booking and texts without a plan?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Yes. Ask about a one-off handover. Everything already runs in accounts in your name, so we hand over the setup and you pay those providers directly from then on.</p></div></div></div>
         <div class="faq-item"><button class="faq-q" aria-expanded="false">Will my site look like the example?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Only if you want it to. Every site is designed from scratch around your brand. Paws &amp; Co is one example of what's possible.</p></div></div></div>
         <div class="faq-item"><button class="faq-q" aria-expanded="false">Who pays for the text messages?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Texts are billed at cost to your own card with auto top-up, so they never run out. For most salons it's a few dollars a week.</p></div></div></div>
         <div class="faq-item"><button class="faq-q" aria-expanded="false">How quickly can I be live?<span class="faq-icon"></span></button><div class="faq-a"><div><p>Usually within a week or two of our first chat, once we have your services, prices and a few photos.</p></div></div></div>
@@ -531,7 +449,7 @@
     <div class="foot-top">
       <a class="foot-logo" href="#top" aria-label="Newman Agency, back to top"><svg><use href="#mark"/></svg></a>
       <p class="foot-say">Booking websites for dog grooming salons. Made by hand in Sydney.</p>
-      <div class="foot-links"><a href="demo/index.html">Example site</a><a href="features/index.html">How it works</a><a href="#pricing">Pricing</a><a href="#ownership">Ownership</a><a href="#contact">Contact</a></div>
+      <div class="foot-links"><a href="demo/index.html">Example site</a><a href="features/index.html">How it works</a><a href="#pricing">Pricing</a><a href="#ownership">Ownership</a><a href="#contact">Contact</a><a href="terms/index.html">Terms of service</a></div>
     </div>
     <div class="foot-row"><span>Newman Agency, newmanagency.co</span><span data-email-text>hello@newmanagency.co</span></div>
   </div>

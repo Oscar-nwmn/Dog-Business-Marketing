@@ -38,6 +38,7 @@
     document.querySelectorAll('.phone-avatar, .own-head i').forEach(function (el) { el.textContent = initialsOf(name); });
     document.title = name + ' | Dog grooming in ' + suburb;
     SAL.name = name; SAL.suburb = suburb;
+    var of = document.getElementById('ownFull'); if (of) of.href = '../admin/index.html' + (name !== 'Paws & Co' ? '?salon=' + encodeURIComponent(name) : '');
   };
   var startSalon = (function () {
     var q = new URLSearchParams(location.search), n = q.get('salon'), sb = q.get('suburb');
@@ -159,11 +160,11 @@
   function svcById(id) { for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i]; }
 
   function reset() {
-    state = { service: null, addons: [], dog: '', breed: '', weeks: 6, size: '', temper: 'Relaxed', date: null, time: null, owner: '', mobile: '' };
+    state = { service: null, addons: [], dog: '', breed: '', weeks: 6, size: '', temper: 'Relaxed', cut: 'Not sure yet', cutNote: '', breedOther: false, date: null, time: null, owner: '', mobile: '' };
     $$('.opt.on', $('#optService')).forEach(function (o) { o.classList.remove('on'); });
     $$('.opt.on', $('#optAddons')).forEach(function (o) { o.classList.remove('on'); });
     $$('.opt.on', $('#optSize')).forEach(function (o) { o.classList.remove('on'); });
-    $('#dogName').value = ''; $('#dogBreed').value = '';
+    $('#dogName').value = ''; $('#dogBreed').value = ''; $('#dogBreedOther').value = ''; $('#breedOtherWrap').hidden = true; $('#cutOther').value = ''; $('#cutOther').hidden = true; $$('.opt', $('#optCut')).forEach(function (o, i) { o.classList.toggle('on', i === 0); });
     $('#ownName').value = ''; $('#ownPhone').value = '';
     $('#breedHint').textContent = 'We use the breed to remind you when the next groom is due.';
     $$('.opt', $('#optTemper')).forEach(function (o, i) { o.classList.toggle('on', i === 0); });
@@ -184,7 +185,7 @@
   });
   function validate() {
     $('[data-step="1"] [data-next]', booker).disabled = !state.service;
-    $('[data-step="2"] [data-next]', booker).disabled = !(state.dog && state.breed && state.size);
+    $('[data-step="2"] [data-next]', booker).disabled = !(state.dog && state.breed && state.size && (state.cut !== 'Other' || state.cutNote));
     $('[data-step="3"] [data-next]', booker).disabled = !(state.date && state.time);
     $('#confirmBtn').disabled = !(state.owner && state.mobile.replace(/\D/g, '').length >= 8);
   }
@@ -211,22 +212,35 @@
   $('#dogName').addEventListener('input', function (e) { state.dog = e.target.value.trim(); hint(); validate(); });
   $('#dogBreed').addEventListener('change', function (e) {
     var o = e.target.selectedOptions[0];
-    state.breed = e.target.value ? o.textContent : '';
+    state.breedOther = e.target.value === '__other';
+    $('#breedOtherWrap').hidden = !state.breedOther;
+    state.breed = state.breedOther ? $('#dogBreedOther').value.trim() : (e.target.value ? o.textContent : '');
+    if (state.breedOther) $('#dogBreedOther').focus();
     state.weeks = o && o.dataset.w ? +o.dataset.w : 6;
     if (o && o.dataset.s && !state.size) pickSize(o.dataset.s);
     hint(); validate();
   });
+  $('#dogBreedOther').addEventListener('input', function (e) { state.breed = e.target.value.trim(); hint(); validate(); });
+  $('#optCut').addEventListener('click', function (e) {
+    var b = e.target.closest('.opt'); if (!b) return;
+    $$('.opt', $('#optCut')).forEach(function (o) { o.classList.toggle('on', o === b); });
+    state.cut = b.dataset.cut;
+    $('#cutOther').hidden = state.cut !== 'Other';
+    if (state.cut === 'Other') $('#cutOther').focus();
+    validate();
+  });
+  $('#cutOther').addEventListener('input', function (e) { state.cutNote = e.target.value.trim(); validate(); });
   $('#optSize').addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) pickSize(b.dataset.size); });
   $('#optTemper').addEventListener('click', function (e) {
     var b = e.target.closest('.opt'); if (!b) return;
     $$('.opt', $('#optTemper')).forEach(function (o) { o.classList.toggle('on', o === b); });
     state.temper = $('b', b).textContent;
   });
-  function breedShort() { return state.breed.replace(/ \(.*\)/, '').replace(/ or .*/, ''); }
+  function breedShort() { return state.breedOther ? state.breed : state.breed.replace(/ \(.*\)/, '').replace(/ or .*/, ''); }
   function hint() {
     if (!state.breed) return;
     var who = state.dog ? esc(state.dog) : 'your dog';
-    $('#breedHint').innerHTML = breedShort() + 's usually need a groom every <b>' + state.weeks + ' weeks</b>. We’ll text you when ' + who + ' is due.';
+    $('#breedHint').innerHTML = state.breedOther ? 'We’ll work out the best time between grooms for ' + who + ' and text you when they’re due.' : breedShort() + 's usually need a groom every <b>' + state.weeks + ' weeks</b>. We’ll text you when ' + who + ' is due.';
   }
 
   function renderCal() {
@@ -277,6 +291,7 @@
       ['Service', state.service.name + ', ' + SIZE_NAMES[state.size].toLowerCase() + ' dog'],
       ['Add ons', state.addons.length ? state.addons.map(function (a) { return a.name; }).join(', ') : 'None'],
       ['Dog', esc(state.dog) + ', ' + esc(state.breed)],
+      ['Cut', state.cut === 'Other' ? esc(state.cutNote) : state.cut],
       ['When', long(state.date) + ', ' + state.time],
       ['Total, pay on pickup', '$' + total()]
     ];
@@ -314,7 +329,7 @@
       [ICON.bell, 'Reminder with one-tap confirm', '<em>' + long(dayBefore) + ', 10:00am</em>'],
       [ICON.cam, 'Ready-for-pickup photo', '<em>' + long(appt) + '</em>, the moment ' + dog + ' is finished'],
       [ICON.star, 'Quick review request', '<em>About an hour after pickup</em>'],
-      [ICON.cal, 'Rebooking reminder', '<em>' + long(rebook) + '</em>. ' + breedShort() + 's are due every ' + state.weeks + ' weeks']
+      [ICON.cal, 'Rebooking reminder', '<em>' + long(rebook) + '</em>. ' + (state.breedOther ? 'Timed to ' + esc(state.dog) + '’s coat' : breedShort() + 's are due every ' + state.weeks + ' weeks')]
     ];
     $('#nextList').innerHTML = items.map(function (it) { return '<li><span class="dot">' + it[0] + '</span><div><b>' + it[1] + '</b><span>' + it[2] + '</span></div></li>'; }).join('');
     go(5);

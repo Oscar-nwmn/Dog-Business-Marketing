@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon admin | Paws &amp; Co</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="admin.css">
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side-salon"><span class="av" id="salInit">P&amp;C</span><div><b id="salName">Paws &amp; Co</b><small>Owner admin</small></div></div>
+    <nav class="side-nav" id="nav">
+      <button data-view="today" class="on">Today<span class="n" id="navToday">6</span></button>
+      <button data-view="calendar">Calendar</button>
+      <button data-view="clients">Clients and dogs</button>
+      <button data-view="payments">Payments</button>
+      <button data-view="insights">Insights</button>
+      <button data-view="reviews">Reviews<span class="n red" id="navRev">2</span></button>
+      <button data-view="hours">Hours and closures</button>
+      <button data-view="website">Website</button>
+    </nav>
+    <div class="side-foot">Example data. Your admin shows your real salon.</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div><h1 id="title">Today</h1><p id="subtitle">Saturday 12 December</p></div>
+      <div class="top-actions">
+        <label class="search"><input id="search" type="search" placeholder="Find a dog or owner" autocomplete="off"><span id="searchOut" class="search-out"></span></label>
+        <button class="btn primary" id="newBooking" type="button">New booking</button>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-in" id="drawerIn"></div></aside>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
