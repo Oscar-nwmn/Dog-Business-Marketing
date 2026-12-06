@@ -205,20 +205,20 @@
     calendar: function () {
       var start = new Date(TODAY_DATE); start.setDate(start.getDate() - ((start.getDay() + 6) % 7) + calWeek * 7);
       var days = []; for (var i = 0; i < 6; i++) { var d = new Date(start); d.setDate(start.getDate() + i); days.push(d); }
-      var H0 = 8, H1 = 19, rowH = 52;
-      var head = '<div class="h"></div>' + days.map(function (d) { var s = ymd(d); return '<div class="h' + (s === ymd(TODAY_DATE) ? ' today' : '') + '">' + DAYS[(d.getDay() + 6) % 7].slice(0, 3) + ' ' + d.getDate() + '<small>' + bookingsFor(s).length + ' booked</small></div>'; }).join('');
+      var H0 = 8, H1 = 19, rowH = 72;
+      var head = '<div class="h"></div>' + days.map(function (d) { var s = ymd(d); return '<div class="h' + (s === ymd(TODAY_DATE) ? ' today' : '') + '">' + DAYS[(d.getDay() + 6) % 7].slice(0, 3) + ' ' + d.getDate() + '<small>' + bookingsFor(s).length + ' booked</small><span class="lanes"><span>Kate</span><span>Sam</span></span></div>'; }).join('');
       var times = ''; for (var h = H0; h < H1; h++) times += '<div class="tc">' + fmtT(h).replace(':00', '') + '</div>';
       var cols = days.map(function (d) {
         var s = ymd(d), c = closedOn(s), wd = (d.getDay() + 6) % 7, hr = HOURS[wd];
         var cells = ''; for (var h = H0; h < H1; h++) cells += '<div class="cell"></div>';
         var inner = c ? '<div class="closed">Closed<br>' + esc(c.reason) + '</div>' : !hr.on ? '<div class="closed" style="color:var(--faint)">Closed</div>' :
-          bookingsFor(s).map(function (b) { var dd = dog(b.dog); return '<button class="ev' + (b.isNew ? ' new' : '') + '" data-dog="' + b.dog + '" style="top:' + ((b.t - H0) * rowH + 2) + 'px;height:' + (b.mins / 60 * rowH - 4) + 'px;left:' + (b.g ? 'calc(50% + 1px)' : '3px') + ';right:' + (b.g ? '3px' : 'calc(50% + 1px)') + '"><b>' + fmtT(b.t) + ' ' + dd.name + '</b>' + svc(b.svc).n + '<span class="gr">' + GROOMERS[b.g || 0] + '</span></button>'; }).join('');
+          bookingsFor(s).map(function (b) { var dd = dog(b.dog); return '<button class="ev' + (b.isNew ? ' new' : '') + '" data-dog="' + b.dog + '" title="' + fmtT(b.t) + ' ' + dd.name + ', ' + svc(b.svc).n + ' with ' + GROOMERS[b.g || 0] + (b.isNew ? ', new client' : '') + '" style="top:' + ((b.t - H0) * rowH + 2) + 'px;height:' + (b.mins / 60 * rowH - 4) + 'px;left:' + (b.g ? 'calc(50% + 1px)' : '3px') + ';right:' + (b.g ? '3px' : 'calc(50% + 1px)') + '"><span class="t">' + fmtT(b.t) + '</span><b>' + dd.name + '</b><span class="sv">' + svc(b.svc).n + '</span></button>'; }).join('');
         return '<div class="col">' + cells + inner + '</div>';
       }).join('');
       var label = days[0].getDate() + ' ' + MON3[days[0].getMonth()] + ' to ' + days[5].getDate() + ' ' + MON3[days[5].getMonth()] + ' ' + days[5].getFullYear();
       $('view').innerHTML = '<div class="panel"><div class="panel-h"><h2>' + label + '</h2><div class="cal-nav"><button class="btn small" data-cal="-1">Previous</button><button class="btn small" data-cal="0">This week</button><button class="btn small" data-cal="1">Next</button></div></div>' +
         '<div class="week"><div style="display:contents">' + head + '</div><div>' + times + '</div>' + cols + '</div></div>' +
-        '<p class="note" style="margin-top:10px">Blue bookings are new clients. Closures you add under Hours and closures show here and on your website straight away.</p>';
+        '<p class="note" style="margin-top:10px">Each day has a column for Kate and one for Sam. A red corner marks a new client. Closures you add under Hours and closures show here and on your website straight away.</p>';
     },
 
     /* ---------- clients ---------- */

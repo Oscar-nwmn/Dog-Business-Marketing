@@ -300,3 +300,36 @@ h1,h2,h3,h4,p{ margin:0; }
   .search input{ width:170px; }
 }
 @media (max-width:560px){ .search{ display:none; } .top h1{ font-size:1.35rem; } }
+
+/* =========================================================
+   Calmer bookings: no tinted chips, no coloured side bars.
+   Meaning comes from words; red is kept for allergies and "now".
+   ========================================================= */
+.st, .st.ok, .st.warn, .st.blue{ background:none; padding:0; border-radius:0; font-weight:500; color:var(--soft); }
+.st.ok{ color:var(--ink); }
+.st.red{ background:none; padding:0; color:var(--red); font-weight:600; }
+.flags{ gap:4px 16px; margin-top:6px; font-size:.84rem; }
+.flags .st{ font-size:.84rem; }
+.flags .st.red::before{ content:''; width:6px; height:6px; background:var(--red); display:inline-block; margin-right:2px; }
+.bk, .bk.done, .bk.now, .bk.new{ border:1px solid var(--line); border-left:1px solid var(--line); border-radius:6px; }
+.bk:hover{ border-color:var(--ink); background:#fff; }
+.bk.done{ opacity:.55; }
+.bk.now{ border-color:var(--ink); box-shadow:inset 3px 0 0 var(--ink); }
+.week .ev, .week .ev.new{ background:#fff; border:1px solid var(--line-2); border-radius:4px; padding:5px 7px; }
+.week .ev:hover{ background:#fff; border-color:var(--ink); }
+.week .ev .gr em{ display:block; font-style:normal; color:var(--red); font-weight:600; }
+.week .col .ev:nth-of-type(n){ box-shadow:none; }
+.week .closed{ background:#F7F7F4; color:var(--soft); font-weight:600; }
+.side-salon .av{ background:#fff; color:var(--ink); }
+.side-nav .n{ border-radius:4px; }
+.week{ grid-template-columns:56px repeat(6,minmax(150px,1fr)); }
+.week .tc{ height:72px; }
+.week .cell{ height:72px; }
+.week .h .lanes{ display:grid; grid-template-columns:1fr 1fr; margin-top:8px; font-weight:500; font-size:.72rem; color:var(--faint); }
+.week .ev{ font-size:.76rem; line-height:1.25; padding:5px 7px; }
+.week .ev .t{ display:block; color:var(--soft); font-variant-numeric:tabular-nums; font-size:.7rem; }
+.week .ev b{ font-size:.8rem; }
+.week .ev .sv{ display:block; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.week .ev.new{ background:linear-gradient(225deg, var(--red) 0 7px, transparent 7px) #fff; }
+/* the font's tabular colon floats; use proportional figures for clock times */
+.bk .tm, .week .ev .t, .day-row .t, .week .tc, .nums b, .slots button, .nowline::before{ font-variant-numeric:normal; }
