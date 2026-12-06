@@ -1,82 +1,105 @@
-/* Homepage interactions. */
+/* Homepage interactions.
+   Most controls are sentences: tap an underlined word, pick a new one,
+   and the rest of the sentence (or the phone) updates. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = window.matchMedia('(hover: hover)').matches;
   var PICKUP = 'https://images.unsplash.com/photo-1789847000008-207fd9e23ed5?auto=format&fit=crop&w=600&q=80';
   function $(id) { return document.getElementById(id); }
+  function pickVal(name) { var b = document.querySelector('.pick[data-pick="' + name + '"]'); return b ? b.textContent : ''; }
 
-  /* ---------- hero stage: layers follow the pointer ---------- */
-  var hero = $('hero'), stage = $('stage'), sPhoto = $('stagePhoto'), sLayer = $('stageLayer');
-  if (stage && hover && !reduce) {
-    stage.addEventListener('mousemove', function (e) {
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      sPhoto.style.transform = 'translate(' + (-x * 22).toFixed(1) + 'px,' + (-y * 16).toFixed(1) + 'px) scale(1.03)';
-      sLayer.style.transform = 'translate(' + (x * 10).toFixed(1) + 'px,' + (y * 8).toFixed(1) + 'px)';
+  /* ---------- sentence pickers ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  var handlers = {};
+  function onPick(name, fn) { handlers[name] = fn; }
+  document.querySelectorAll('.pick').forEach(function (b) {
+    b.setAttribute('aria-haspopup', 'listbox');
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var was = openMenu && openMenu._for === b;
+      closeMenu(); if (was) return;
+      var m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'listbox'); m._for = b;
+      b.dataset.options.split('|').forEach(function (o) {
+        var it = document.createElement('button'); it.type = 'button'; it.textContent = o;
+        if (o === b.textContent) it.className = 'on';
+        it.addEventListener('click', function (ev) {
+          ev.stopPropagation(); b.textContent = o; closeMenu();
+          if (handlers[b.dataset.pick]) handlers[b.dataset.pick](o);
+        });
+        m.appendChild(it);
+      });
+      document.body.appendChild(m);
+      var r = b.getBoundingClientRect();
+      var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - m.offsetWidth - 12);
+      m.style.left = Math.max(12, left) + 'px';
+      m.style.top = (r.bottom + window.scrollY + 8) + 'px';
+      openMenu = m;
+      var first = m.querySelector('.on') || m.firstChild; first.focus({ preventScroll: true });
     });
-    stage.addEventListener('mouseleave', function () { sPhoto.style.transform = ''; sLayer.style.transform = ''; });
-  }
+  });
+  document.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', closeMenu);
+
+  /* ---------- nav turns solid after the hero ---------- */
+  var nav = $('nav'), hero = $('hero');
 
   /* ---------- hero: book a groom yourself ---------- */
   var heroHost = $('heroPhone');
   if (heroHost && window.Phone) {
     var hp = Phone.mount(heroHost, { name: 'Paws & Co', initials: 'P&C' });
-    var tryCard = $('try'), go = $('tryGo');
-    var pick = function (wrap) {
-      wrap.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b || b.disabled) return;
-        wrap.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      });
-    };
-    pick($('trySize')); pick($('tryTime')); pick($('tryFF'));
-    var chosen = function () {
-      var s = $('trySize').querySelector('.on'), t = $('tryTime').querySelector('.on');
-      var time = t.textContent; var h = parseInt(time, 10);
-      return { size: s.dataset.s, price: s.dataset.p, time: time + (h >= 8 && h < 12 ? 'am' : 'pm') };
-    };
+    var PRICE = { small: 75, medium: 95, large: 120 };
+    var row = $('tryRow'), go = $('tryGo');
+    var c = function () { return { dog: pickVal('dog'), size: pickVal('size'), time: pickVal('time') }; };
     hp.run(async function (p) {
-      p.time('Thu 9:14 pm');
-      await p.wait(600);
-      await p.say('Hi Sarah! Bella’s due for a groom. Book any time at pawsandco.com.au 🐾', { typingMs: 600 });
+      p.time('Thu 9:14 pm'); await p.wait(1400);
+      await p.say('Hi Sarah! Bella is due for a groom. Book any time at pawsandco.com.au', { typingMs: 600 });
     });
-    go.addEventListener('click', function () {
-      var c = chosen();
-      tryCard.classList.add('booked');
-      go.textContent = 'Booked! Try another time';
-      $('tryFF').querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+    var book = function () {
+      var x = c();
       hp.run(async function (p) {
         p.clear(); p.time('Thu 9:14 pm');
-        await p.say('Hi Sarah, Bella is booked in for a <b>' + c.size + ' full groom ($' + c.price + ')</b> on <b>Sat 14 Dec at ' + c.time + '</b>. See you then!', { typingMs: 650 });
+        await p.say('Hi Sarah, ' + x.dog + ' is booked in for a <b>' + x.size + ' full groom ($' + PRICE[x.size] + ')</b> on <b>Sat 14 Dec at ' + x.time + '</b>. See you then!', { typingMs: 600 });
         await p.say('Need to change anything? Just tap below.', { chips: ['Reschedule', 'Add nail trim'] });
       });
-    });
+      if (!row.dataset.booked) {
+        row.dataset.booked = '1';
+        row.innerHTML = '<span class="note" style="opacity:1">Booked. Now skip ahead to</span>' +
+          '<button class="link" type="button" data-ff="0" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">the day before</button>' +
+          '<button class="link" type="button" data-ff="1" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">pickup</button>' +
+          '<button class="link" type="button" data-ff="2" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">six weeks later</button>';
+      }
+    };
+    go.addEventListener('click', book);
+    ['dog', 'size', 'time'].forEach(function (k) { onPick(k, function () { if (row.dataset.booked) book(); }); });
     var FF = [
-      async function (p, c) {
+      async function (p, x) {
         p.clear(); await p.wait(200);
-        await p.notify('Paws & Co', 'Bella’s groom is tomorrow at ' + c.time + '. Tap to confirm.');
+        await p.notify('Paws & Co', x.dog + '’s groom is tomorrow at ' + x.time + '. Tap to confirm.');
         p.time('Fri 10:00 am');
-        await p.say('Just a reminder that Bella’s groom is <b>tomorrow at ' + c.time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
+        await p.say('Just a reminder that ' + x.dog + '’s groom is <b>tomorrow at ' + x.time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
         await p.wait(1400); await p.reply('Confirm');
         await p.say('Perfect, see you both tomorrow!', { typingMs: 600 });
       },
-      async function (p) {
+      async function (p, x) {
         p.clear(); p.time('Sat 12:40 pm');
-        await p.photo(PICKUP, 'Bella after her groom');
-        await p.say('Bella is all done and looking gorgeous. Ready for pickup whenever you are!', { typingMs: 600 });
-        await p.reply('She looks amazing!! 😍');
+        await p.photo(PICKUP, x.dog + ' after the groom');
+        await p.say(x.dog + ' is all done and looking gorgeous. Ready for pickup whenever you are!', { typingMs: 600 });
+        await p.reply('Amazing!! 😍');
       },
-      async function (p) {
+      async function (p, x) {
         p.clear(); await p.wait(200);
-        await p.notify('Paws & Co', 'Bella is due for her next groom.');
+        await p.notify('Paws & Co', x.dog + ' is due for the next groom.');
         p.time('6 weeks later');
-        await p.say('Hi Sarah, it’s been 6 weeks, so Bella is just about due. Same Saturday time as last visit?', { chips: ['Yes please', 'See other times'] });
+        await p.say('Hi Sarah, it’s been 6 weeks, so ' + x.dog + ' is just about due. Same time on Saturday?', { chips: ['Yes please', 'Other times'] });
         await p.wait(1500); await p.reply('Yes please');
-        await p.say('Done! Bella is booked in. ✨', { typingMs: 600 });
+        await p.say('Done! ' + x.dog + ' is booked in.', { typingMs: 600 });
       }
     ];
-    $('tryFF').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      var c = chosen(); hp.run(function (p) { return FF[+b.dataset.ff](p, c); });
+    row.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ff]'); if (!b) return;
+      var x = c(); hp.run(function (p) { return FF[+b.dataset.ff](p, x); });
     });
   }
 
@@ -90,12 +113,12 @@
     });
   }
 
-  /* ---------- included tabs ---------- */
-  var tabs = document.querySelectorAll('.inc-tab');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
-      document.querySelectorAll('.inc-panel').forEach(function (p) { p.classList.toggle('on', p.dataset.panel === t.dataset.tab); });
+  /* ---------- what's included: one line open at a time ---------- */
+  document.querySelectorAll('.idx-item').forEach(function (it) {
+    it.querySelector('.idx-q').addEventListener('click', function () {
+      var open = !it.classList.contains('open');
+      document.querySelectorAll('.idx-item').forEach(function (o) { o.classList.remove('open'); o.querySelector('.idx-q').setAttribute('aria-expanded', 'false'); });
+      if (open) { it.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
     });
   });
 
@@ -161,34 +184,28 @@
   var feed = $('rvFeed');
   if (feed) {
     var REVIEWS = [
-      ['S', '#C2577A', 'Sarah K.', 'Bella came home looking like a show dog. The photo text made my day!', 'Thanks Sarah! Bella was an angel.'],
-      ['T', '#3F6A7A', 'Tom W.', 'So easy to book online at night. Rex was calm and happy at pickup.', 'Thank you Tom, Rex is always welcome.'],
-      ['P', '#2F4A3F', 'Priya S.', 'Luna’s first groom and they were so patient with her.', 'She did so well! See you next time, Luna.'],
-      ['J', '#B4622F', 'James R.', 'Got a reminder right when Coco was due. Never have to think about it.', 'Love hearing that James, thank you!']
+      ['Sarah K.', 'Bella came home looking like a show dog. The photo text made my day!', 'Thanks Sarah! Bella was an angel.'],
+      ['Tom W.', 'So easy to book online at night. Rex was calm and happy at pickup.', 'Thank you Tom, Rex is always welcome.'],
+      ['Priya S.', 'Luna’s first groom and they were so patient with her.', 'She did so well! See you next time, Luna.'],
+      ['James R.', 'Got a reminder right when Coco was due. I never have to think about it.', 'Love hearing that James, thank you!']
     ];
     var n = 4.8, count = 41, idx = 0, started2 = false;
     var add = function () {
       var r = REVIEWS[idx % REVIEWS.length]; idx++;
-      var el = document.createElement('div');
-      el.className = 'rv-item';
-      el.innerHTML = '<span class="rev-av" style="background:' + r[1] + '">' + r[0] + '</span><div style="flex:1"><b style="font-weight:650">' + r[2] + '</b> <span class="gstars">★★★★★</span><p>' + r[3] + '</p></div>';
+      var el = document.createElement('div'); el.className = 'rv-item';
+      el.innerHTML = '<div class="who"><span>' + r[0] + '</span><span class="stars">★★★★★</span></div><p>“' + r[1] + '”</p>';
       feed.insertBefore(el, feed.firstChild);
       while (feed.children.length > 3) feed.removeChild(feed.lastChild);
       count++; n = Math.min(4.9, n + 0.02);
-      $('rvCount').textContent = count;
-      $('rvNum').textContent = n.toFixed(1);
+      $('rvCount').textContent = count; $('rvNum').textContent = n.toFixed(1);
       setTimeout(function () {
-        var reply = document.createElement('div');
-        reply.className = 'reply';
-        reply.innerHTML = '<b>Paws &amp; Co replied:</b> ' + r[4];
-        el.querySelector('div').appendChild(reply);
+        var rp = document.createElement('div'); rp.className = 'reply';
+        rp.innerHTML = '<b>Paws &amp; Co replied:</b> ' + r[2];
+        el.appendChild(rp);
       }, 1400);
     };
     new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting && !started2) {
-        started2 = true; add();
-        if (!reduce) setInterval(add, 3800);
-      }
+      if (es[0].isIntersecting && !started2) { started2 = true; add(); if (!reduce) setInterval(add, 4200); }
     }, { threshold: 0.3 }).observe(feed);
   }
 
@@ -209,14 +226,14 @@
   var readyBtn = document.querySelector('[data-ready]');
   if (readyBtn) readyBtn.addEventListener('click', function () {
     readyBtn.textContent = 'Photo sent to Sarah';
-    readyBtn.className = 'tag';
+    readyBtn.className = 'state'; readyBtn.disabled = true;
   });
   var waiting = 2;
   document.querySelectorAll('[data-reply]').forEach(function (b) {
     b.addEventListener('click', function () {
       var out = b.parentNode.querySelector('.reply-out');
       out.textContent = 'You replied: ' + b.dataset.reply;
-      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Replied';
+      var tag = document.createElement('span'); tag.className = 'state'; tag.textContent = 'Replied';
       b.parentNode.replaceChild(tag, b);
       waiting--;
       $('revSub').textContent = waiting ? waiting + ' waiting for a reply' : 'All caught up';
@@ -248,9 +265,9 @@
   /* ---------- customisation preview ---------- */
   var STYLES = {
     sweet:   { c1: '#3B2A24', c2: '#F7DCD3', bg: '#FFF9F5', rad: '26px', font: "'Young Serif', Georgia, serif", logo: 'Paws &amp; Co', head: 'Fresh, fluffy and so loved.', img: 'photo-1709777571247-39ad71a2d86e' },
-    modern:  { c1: '#2F4A3F', c2: '#E3EBE5', bg: '#F7F9F6', rad: '12px', font: "'Schibsted Grotesk', sans-serif", logo: 'The Groom Room', head: 'Calm grooming, booked in a minute.', img: 'photo-1594592237655-9f7e51330b93' },
+    modern:  { c1: '#2F4A3F', c2: '#E3EBE5', bg: '#F7F9F6', rad: '12px', font: "'Albert Sans', sans-serif", logo: 'The Groom Room', head: 'Calm grooming, booked in a minute.', img: 'photo-1594592237655-9f7e51330b93' },
     luxe:    { c1: '#1C1C1C', c2: '#EFE7DA', bg: '#FBF8F3', rad: '2px', font: 'Didot, "Bodoni 72", Georgia, serif', logo: 'MAISON POOCH', head: 'The art of the perfect groom.', img: 'photo-1736196674354-b5e918a64644' },
-    coastal: { c1: '#24506A', c2: '#DCEBF2', bg: '#F6FAFB', rad: '40px', font: "'Schibsted Grotesk', sans-serif", logo: 'Salty Paws', head: 'Beach days need bath days.', img: 'photo-1611173622933-91942d394b04' }
+    coastal: { c1: '#24506A', c2: '#DCEBF2', bg: '#F6FAFB', rad: '40px', font: "'Albert Sans', sans-serif", logo: 'Salty Paws', head: 'Beach days need bath days.', img: 'photo-1611173622933-91942d394b04' }
   };
   var sp = $('sitePreview');
   document.querySelectorAll('.style-btn').forEach(function (b) {
@@ -265,70 +282,33 @@
     });
   });
 
-  /* ---------- ads bubble ---------- */
-  var ads = $('ads');
-  if (ads) {
-    var head = ads.querySelector('.ads-head');
-    head.addEventListener('click', function () {
-      var open = ads.classList.toggle('open');
-      head.setAttribute('aria-expanded', open);
-    });
-  }
+  /* ---------- missed calls, as a sentence ---------- */
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
+  var calc = function () {
+    var calls = parseInt(pickVal('calls'), 10), price = parseInt(pickVal('price').replace(/\D/g, ''), 10), lost = parseInt(pickVal('lost'), 10);
+    var week = calls * lost / 10 * price;
+    $('calcWeek').textContent = money(week);
+    $('calcMonth').textContent = money(week * 4.33);
+    var need = Math.max(1, Math.ceil(57 / price));
+    $('calcPay').textContent = need === 1 ? 'one saved booking' : need + ' saved bookings';
+  };
+  if ($('calcWeek')) { ['calls', 'price', 'lost'].forEach(function (k) { onPick(k, calc); }); calc(); }
 
-  /* ---------- calculator ---------- */
-  var rCalls = $('rCalls'), rPrice = $('rPrice'), rLost = $('rLost');
-  if (rCalls) {
-    var big = $('calcBig'), shown = 0, target = 0, raf = null;
-    var fill = function (i) { i.style.setProperty('--fill', ((i.value - i.min) / (i.max - i.min) * 100) + '%'); };
-    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
-    var animateTo = function (v) {
-      target = v;
-      if (reduce) { big.textContent = money(v); return; }
-      if (raf) return;
-      var step = function () {
-        shown += (target - shown) * 0.18;
-        if (Math.abs(target - shown) < 1) shown = target;
-        big.textContent = money(shown);
-        raf = shown === target ? null : requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    };
-    var calc = function () {
-      var calls = +rCalls.value, price = +rPrice.value, lost = +rLost.value;
-      $('oCalls').textContent = calls; $('oPrice').textContent = '$' + price; $('oLost').textContent = lost + ' in 10';
-      [rCalls, rPrice, rLost].forEach(fill);
-      var weekJobs = calls * (lost / 10);
-      var week = weekJobs * price;
-      $('calcJobs').textContent = Math.round(weekJobs * 4.33);
-      $('calcMonth').textContent = money(week * 4.33);
-      $('calcPay').textContent = Math.max(1, Math.ceil(57 / price));
-      animateTo(week);
-    };
-    [rCalls, rPrice, rLost].forEach(function (r) { r.addEventListener('input', calc); });
-    calc();
-  }
+  var vs = $('vsRows');
+  if (vs) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { vs.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(vs);
 
-  /* ---------- Meta ads rough guide ---------- */
-  var adB = $('adBudget');
-  if (adB) {
+  /* ---------- Meta ads, as a sentence ---------- */
+  var adCalc = function () {
+    var b = parseInt(pickVal('budget').replace(/\D/g, ''), 10);
     var fmt = function (n) { return Math.round(n).toLocaleString('en-AU'); };
     var round = function (n) { var m = n > 10000 ? 1000 : n > 1000 ? 100 : 10; return Math.round(n / m) * m; };
-    var adCalc = function () {
-      var b = +adB.value;
-      adB.style.setProperty('--fill', ((b - adB.min) / (adB.max - adB.min) * 100) + '%');
-      $('adBudgetOut').textContent = '$' + fmt(b);
-      var imp = b / 12 * 1000;          // about $12 per 1,000 views
-      var reach = imp / 2.2;            // each person sees it about twice
-      var clicks = imp * 0.015;         // about 1.5% click
-      $('adImp').textContent = fmt(round(imp));
-      $('adReach').textContent = fmt(round(reach));
-      $('adClicks').textContent = fmt(round(clicks));
-      $('adBook').textContent = Math.max(1, Math.round(clicks * 0.02)) + ' to ' + Math.max(2, Math.round(clicks * 0.05));
-    };
-    adB.addEventListener('input', adCalc);
-    adCalc();
-  }
-
+    var imp = b / 12 * 1000, reach = imp / 2.2, clicks = imp * 0.015;
+    $('adImp').textContent = fmt(round(imp));
+    $('adReach').textContent = fmt(round(reach));
+    $('adClicks').textContent = fmt(round(clicks));
+    $('adBook').textContent = Math.max(1, Math.round(clicks * 0.02)) + ' to ' + Math.max(2, Math.round(clicks * 0.05));
+  };
+  if ($('adImp')) { onPick('budget', adCalc); adCalc(); }
 
   /* ---------- pricing: weekly or monthly ---------- */
   var bill = $('bill');
@@ -339,7 +319,7 @@
       if (reduce) { el.textContent = '$' + to; return; }
       var tick = function (ts) {
         if (!t0) t0 = ts;
-        var k = Math.min(1, (ts - t0) / 600); k = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (ts - t0) / 650); k = 1 - Math.pow(1 - k, 3);
         el.textContent = '$' + Math.round(from + (to - from) * k);
         if (k < 1) requestAnimationFrame(tick);
       };
@@ -348,54 +328,45 @@
     bill.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var mode = b.dataset.bill;
-      bill.classList.toggle('month', mode === 'month');
       bill.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
       prices.forEach(function (el) {
         count(el, +el.dataset[mode]);
         var plan = el.closest('.plan');
         plan.querySelector('[data-unit]').textContent = mode === 'month' ? 'a month' : 'a week';
-        var bl = plan.querySelector('.plan-billed');
-        bl.textContent = bl.getAttribute('data-billed-' + mode);
+        var bl = plan.querySelector('.plan-billed'); bl.textContent = bl.getAttribute('data-billed-' + mode);
       });
     });
   }
 
-  /* ---------- savings bars ---------- */
-  var rows = $('saveRows');
-  if (rows) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rows.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(rows);
-
-  /* ---------- ownership: what stays in each situation ---------- */
-  var ownPick = $('ownPick');
-  if (ownPick) {
-    var OWN = {
-      on: { t: 'While you’re on a plan', p: 'Your website, booking and every automatic message run in the background, and Oscar is a text away for any change.',
-            f: '<b>Nothing to buy on our side.</b> Your domain is paid by you, about $20 a year, and your hosting is free.', off: false, word: 'Running' },
-      stop: { t: 'If you stop paying', p: 'Give 30 days’ notice. Your website stays online as a standard site at no cost, with every page, photo, price and contact detail.',
-            f: '<b>Want booking and texts back later?</b> Just restart a plan and everything switches straight back on.', off: true, word: 'Switches off' },
-      close: { t: 'If Newman Agency ever closes', p: 'Your site stays live and fully yours. You get every file and login, and Newman Agency is no longer involved.',
-            f: '<b>Keep the automations running.</b> Ask about a one-off buyout: we move booking and texts into your own accounts and you pay those providers directly.', off: true, word: 'Switches off' }
-    };
-    ownPick.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      ownPick.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      var o = OWN[b.dataset.own];
-      $('ownTitle').textContent = o.t; $('ownText').textContent = o.p; $('ownFoot').innerHTML = o.f;
-      $('ownList').querySelectorAll('li').forEach(function (li, i) {
-        if (li.hasAttribute('data-keep')) return;
-        setTimeout(function () {
-          li.classList.toggle('off', o.off);
-          li.querySelector('em').textContent = o.word;
-        }, i * 60);
-      });
+  /* ---------- ownership ---------- */
+  var OWN = {
+    'I stay on a plan': { off: false, word: 'Running',
+      t: 'Everything runs in the background, and Oscar is a text away for any change.',
+      f: 'Nothing is bought in our name. Your domain is about $20 a year, paid by you, and your hosting is free.' },
+    'I stop paying': { off: true, word: 'Switches off',
+      t: 'Give 30 days’ notice and your website stays online as a standard site at no cost, with every page, photo, price and contact detail.',
+      f: 'Want booking and texts back later? Restart a plan and they switch straight back on.' },
+    'Newman Agency closes': { off: true, word: 'Switches off',
+      t: 'Your site stays live and fully yours. You get every file and login, and Newman Agency is no longer involved.',
+      f: 'To keep booking and texts running, ask about a one-off buyout. We move them into your own accounts and you pay those providers directly.' }
+  };
+  var ownSet = function (v) {
+    var o = OWN[v]; if (!o) return;
+    $('ownText').textContent = o.t; $('ownFoot').textContent = o.f;
+    $('ownList').querySelectorAll('li').forEach(function (li, i) {
+      if (li.hasAttribute('data-keep')) return;
+      setTimeout(function () { li.classList.toggle('off', o.off); li.querySelector('em').textContent = o.word; }, (i - 4) * 70);
     });
-  }
+  };
+  if ($('ownList')) { onPick('own', ownSet); ownSet(pickVal('own')); }
 
-  /* ---------- floating example button ---------- */
+  /* ---------- nav and floating example link ---------- */
   var fx = $('floatEx'), ex = $('example');
-  if (fx && hero) {
-    var vis = { hero: true, ex: false };
-    var update = function () { fx.classList.toggle('show', !vis.hero && !vis.ex); };
-    new IntersectionObserver(function (es) { vis.hero = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(hero);
-    if (ex) new IntersectionObserver(function (es) { vis.ex = es[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(ex);
-  }
+  var vis = { hero: true, ex: false };
+  var update = function () {
+    if (fx) fx.classList.toggle('show', !vis.hero && !vis.ex);
+    if (nav) nav.classList.toggle('solid', !vis.hero);
+  };
+  if (hero) new IntersectionObserver(function (es) { vis.hero = es[0].isIntersecting; update(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+  if (ex) new IntersectionObserver(function (es) { vis.ex = es[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(ex);
 })();

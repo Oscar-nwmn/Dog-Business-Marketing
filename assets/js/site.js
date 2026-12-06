@@ -24,13 +24,9 @@ var CONTACT = {
     el.href = 'mailto:' + CONTACT.email + (s ? '?subject=' + encodeURIComponent(s) : '');
   });
 
-  /* nav gets a firmer surface once you scroll */
+  /* the nav sits over the homepage photo; everywhere else it's solid */
   var nav = document.getElementById('nav');
-  if (nav) {
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 20); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  if (nav && !document.getElementById('hero')) nav.classList.add('solid');
 
   /* reveal on scroll */
   var reveals = document.querySelectorAll('.reveal');
