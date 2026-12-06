@@ -5,7 +5,7 @@
 var CONTACT = {
   phoneDisplay: '0481 XXX XXX',   // how the number is shown
   phoneDigits:  '0481XXXXXX',     // the same number, digits only
-  email:        'hello@wagwise.com.au'
+  email:        'hello@boostagency.com.au'
 };
 
 (function () {

@@ -5,17 +5,20 @@
   var PICKUP = 'https://images.unsplash.com/photo-1789847000008-207fd9e23ed5?auto=format&fit=crop&w=600&q=80';
   function $(id) { return document.getElementById(id); }
 
-  /* ---------- hero: glow and gentle tilt ---------- */
-  var hero = $('hero'), glow = hero && hero.querySelector('.hero-glow'), stage = $('shotStage');
-  if (hero && !reduce && hover) {
-    hero.addEventListener('mousemove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      glow.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
-      glow.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
-      if (stage) stage.style.transform = 'rotateY(' + ((px - 0.5) * 6).toFixed(2) + 'deg) rotateX(' + ((0.5 - py) * 4).toFixed(2) + 'deg)';
-    });
-    hero.addEventListener('mouseleave', function () { if (stage) stage.style.transform = ''; });
+  /* ---------- hero: slow photo parallax ---------- */
+  var hero = $('hero'), heroImg = $('heroPhoto');
+  if (heroImg && !reduce) {
+    var ticking = false;
+    var par = function () {
+      var r = heroImg.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        heroImg.style.transform = 'translateY(' + (-p * 12).toFixed(2) + '%)';
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
+    par();
   }
 
   /* ---------- hero phone: a short looping conversation ---------- */
@@ -248,13 +251,36 @@
       var calls = +rCalls.value, price = +rPrice.value, lost = +rLost.value;
       $('oCalls').textContent = calls; $('oPrice').textContent = '$' + price; $('oLost').textContent = lost + ' in 10';
       [rCalls, rPrice, rLost].forEach(fill);
-      var jobs = calls * 4.33 * (lost / 10);
-      $('calcJobs').textContent = Math.round(jobs);
-      $('calcPay').textContent = Math.max(1, Math.ceil(249 / price));
-      animateTo(jobs * price);
+      var weekJobs = calls * (lost / 10);
+      var week = weekJobs * price;
+      $('calcJobs').textContent = Math.round(weekJobs * 4.33);
+      $('calcMonth').textContent = money(week * 4.33);
+      $('calcPay').textContent = Math.max(1, Math.ceil(57 / price));
+      animateTo(week);
     };
     [rCalls, rPrice, rLost].forEach(function (r) { r.addEventListener('input', calc); });
     calc();
+  }
+
+  /* ---------- Meta ads rough guide ---------- */
+  var adB = $('adBudget');
+  if (adB) {
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-AU'); };
+    var round = function (n) { var m = n > 10000 ? 1000 : n > 1000 ? 100 : 10; return Math.round(n / m) * m; };
+    var adCalc = function () {
+      var b = +adB.value;
+      adB.style.setProperty('--fill', ((b - adB.min) / (adB.max - adB.min) * 100) + '%');
+      $('adBudgetOut').textContent = '$' + fmt(b);
+      var imp = b / 12 * 1000;          // about $12 per 1,000 views
+      var reach = imp / 2.2;            // each person sees it about twice
+      var clicks = imp * 0.015;         // about 1.5% click
+      $('adImp').textContent = fmt(round(imp));
+      $('adReach').textContent = fmt(round(reach));
+      $('adClicks').textContent = fmt(round(clicks));
+      $('adBook').textContent = Math.max(1, Math.round(clicks * 0.02)) + ' to ' + Math.max(2, Math.round(clicks * 0.05));
+    };
+    adB.addEventListener('input', adCalc);
+    adCalc();
   }
 
   /* ---------- floating example button ---------- */

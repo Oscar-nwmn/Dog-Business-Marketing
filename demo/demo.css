@@ -1,4 +1,4 @@
-/* Paws & Co: an example client site built by Wagwise.
+/* Paws & Co: an example client site built by Boost Agency.
    Its own brand: warm cocoa, blush and butter, a friendly serif for headlines. */
 
 @font-face{ font-family:'Young Serif'; src:url('../assets/fonts/young-serif.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
@@ -410,7 +410,7 @@ section{ padding:clamp(80px,10vw,140px) 0; position:relative; }
 .phone-empty{ margin:auto; text-align:center; color:var(--ink-3); font-size:.82rem; padding:0 24px; }
 .phone-empty svg{ margin:0 auto 10px; opacity:.6; }
 
-/* ---------- embed mode (used for previews on the Wagwise homepage) ---------- */
+/* ---------- embed mode (used for previews on the Boost Agency homepage) ---------- */
 html.embed .xbar, html.embed .mbar, html.embed .g-dot, html.embed .toast{ display:none !important; }
 html.embed .reveal{ opacity:1; transform:none; transition:none; }
 html.embed, html.embed body{ scroll-behavior:auto; }
