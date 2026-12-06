@@ -3,8 +3,8 @@
    CONTACT DETAILS: change them here and every text, call and email
    button on the site updates. */
 var CONTACT = {
-  phoneDisplay: '0481 XXX XXX',   // how the number is shown
-  phoneDigits:  '0481XXXXXX',     // the same number, digits only
+  phoneDisplay: '0481 220 011',   // how the number is shown
+  phoneDigits:  '0481220011',     // the same number, digits only
   email:        'hello@newmanagency.co'
 };
 
