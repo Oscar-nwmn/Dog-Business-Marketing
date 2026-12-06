@@ -1,6 +1,6 @@
 /* Salon owner admin. Plain working software: quiet greys, clear tables,
    one red for actions that matter. */
-@font-face{ font-family:'Albert Sans'; src:url('../assets/fonts/albert-sans.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+@font-face{ font-family:'Schibsted Grotesk'; src:url('../assets/fonts/schibsted-grotesk.woff2') format('woff2'); font-weight:400 900; font-display:swap; }
 
 :root{
   --bg:#F5F5F2; --panel:#FFFFFF; --line:#E5E4DF; --line-2:#D6D5CF;
@@ -10,7 +10,7 @@
 }
 *{ box-sizing:border-box; }
 html,body{ margin:0; height:100%; }
-body{ font-family:'Albert Sans', system-ui, -apple-system, sans-serif; font-size:15px; line-height:1.45; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+body{ font-family:'Schibsted Grotesk', system-ui, -apple-system, sans-serif; font-size:15px; line-height:1.45; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
 button, input, select, textarea{ font:inherit; color:inherit; }
 button{ cursor:pointer; }
 h1,h2,h3,h4,p{ margin:0; }

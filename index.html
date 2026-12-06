@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" href="assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -42,20 +42,23 @@
   <section class="hero" id="hero">
     <div class="hero-photo"><img src="https://images.unsplash.com/photo-1528846104175-4fd300ee59da?auto=format&fit=crop&w=2400&q=80" alt="A groomer brushing a dog"></div>
     <div class="hero-inner">
-      <div>
+      <div class="hero-copy">
         <h1><span class="ln"><span>A website that</span></span><span class="ln"><span>books your salon</span></span><span class="ln"><span>while you groom.</span></span></h1>
-        <p class="hero-lede">Custom websites for dog grooming salons. Clients book online, every text sends itself, and you change anything from your phone. From $34 a week.</p>
-        <p class="hero-who">Run by Oscar Newman, here in Sydney.</p>
-        <div class="hero-try" id="heroTry">
-          <p class="say">Try it. Book <button class="pick" type="button" data-pick="dog" data-options="Bella|Milo|Coco|Archie">Bella</button> in for a <button class="pick" type="button" data-pick="size" data-options="small|medium|large">medium</button> groom on Saturday at <button class="pick" type="button" data-pick="time" data-options="8:30am|10:30am|1:00pm|3:00pm">10:30am</button>.</p>
-          <div class="row" id="tryRow">
-            <button class="btn btn-white" type="button" id="tryGo">Book her in <svg class="arrow"><use href="#arrow"/></svg></button>
-            <span class="note">Then watch the phone.</span>
-          </div>
+        <p class="hero-lede">Custom websites for dog grooming salons. Clients book online, every text sends itself, and you change anything from your phone.</p>
+        <div class="hero-acts">
+          <a class="btn btn-white" href="#example">Put your salon's name on it</a>
+          <a class="hero-text" data-sms data-body="Hi Oscar, I'd like to chat about a website for my salon." href="sms:0481220011">Text Oscar <span data-phone-text>0481 220 011</span></a>
         </div>
-        <a class="hero-yours" href="#example">Or see it with your salon's name on it <svg class="arrow"><use href="#arrow"/></svg></a>
+        <p class="hero-who">From $34 a week. Run by Oscar Newman, here in Sydney.</p>
       </div>
       <div class="hero-phone"><div id="heroPhone"></div></div>
+      <ol class="moments" id="moments" aria-label="What your clients get, in order">
+        <li><button type="button"><time>Thu 9:14 pm</time><b>Booked while you're closed</b></button></li>
+        <li><button type="button"><time>Fri 10:00 am</time><b>Reminder, tap to confirm</b></button></li>
+        <li><button type="button"><time>Sat 12:40 pm</time><b>Pickup photo sent</b></button></li>
+        <li><button type="button"><time>Sun 9:00 am</time><b>Google review asked for</b></button></li>
+        <li><button type="button"><time>6 weeks later</time><b>Rebooked, no phone call</b></button></li>
+      </ol>
     </div>
   </section>
 
@@ -373,7 +376,8 @@
           </div>
         </div>
         <div>
-          <p class="sentence">If you spend <button class="pick" type="button" data-pick="budget" data-options="$200|$300|$400|$600|$800|$1,000|$1,500">$400</button> a month, your ads could be seen about <span class="out" id="adImp">33,000</span> times by <span class="out" id="adReach">15,000</span> locals, bringing roughly <span class="out" id="adClicks">500</span> visits and <span class="out" id="adBook">10 to 25</span> new bookings.</p>
+          <div class="ad-range"><div class="range-top"><label for="adBudget">Monthly ad budget</label><output id="adBudgetOut">$400</output></div><input type="range" id="adBudget" min="200" max="1500" step="100" value="400"></div>
+          <p class="sentence">Your ads could be seen about <span class="out" id="adImp">33,000</span> times by <span class="out" id="adReach">15,000</span> locals, bringing roughly <span class="out" id="adClicks">500</span> visits and <span class="out" id="adBook">10 to 25</span> new bookings.</p>
           <p class="small-print">A rough guide only, using average Australian costs of about $12 per 1,000 views, a 1.5% click rate and 2 to 5% of visitors booking. Sydney can cost more. Managing the ads is a separate monthly fee, priced to your goals.</p>
         </div>
       </div>
@@ -386,7 +390,8 @@
       <div>
         <h2>Your website is yours. Always.</h2>
         <p class="body">You keep 100% ownership of your site, your domain, your photos and your client list, whatever happens.</p>
-        <p class="sentence">What happens if <span style="white-space:nowrap"><button class="pick" type="button" data-pick="own" data-options="I stay on a plan|I stop paying|Newman Agency closes">I stop paying</button>?</span></p>
+        <p class="own-q">What happens if</p>
+        <div class="seg" id="ownSeg" role="group" aria-label="Choose what happens"><button type="button" data-own="I stay on a plan">I stay on a plan</button><button type="button" class="on" data-own="I stop paying">I stop paying</button><button type="button" data-own="Newman Agency closes">Newman Agency closes</button></div>
         <p class="own-text" id="ownText"></p>
         <p class="own-legal">These promises are written into the <a href="terms/index.html">terms of service</a> you agree to before we start.</p>
       </div>

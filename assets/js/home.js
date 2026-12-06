@@ -1,6 +1,5 @@
 /* Homepage interactions.
-   Most controls are sentences: tap an underlined word, pick a new one,
-   and the rest of the sentence (or the phone) updates. */
+   Sliders, buttons and a phone that plays out what your clients see. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = window.matchMedia('(hover: hover)').matches;
@@ -107,62 +106,63 @@
   /* ---------- nav turns solid after the hero ---------- */
   var nav = $('nav'), hero = $('hero');
 
-  /* ---------- hero: book a groom yourself ---------- */
-  var heroHost = $('heroPhone');
-  if (heroHost && window.Phone) {
+  /* ---------- hero: five real moments, played on the phone ---------- */
+  var heroHost = $('heroPhone'), moments = $('moments');
+  if (heroHost && moments && window.Phone) {
     var hp = Phone.mount(heroHost, { name: salName(), initials: initials() });
-    var PRICE = { small: 75, medium: 95, large: 120 };
-    var row = $('tryRow'), go = $('tryGo');
-    var c = function () { return { dog: pickVal('dog'), size: pickVal('size'), time: pickVal('time') }; };
-    hp.run(async function (p) {
-      p.time('Thu 9:14 pm'); await p.wait(1400);
-      await p.say('Hi Sarah! Bella is due for a groom. Book any time at ' + slug(), { typingMs: 600 });
-    });
-    var book = function () {
-      var x = c();
-      hp.run(async function (p) {
-        p.clear(); p.time('Thu 9:14 pm');
-        await p.say('Hi Sarah, ' + x.dog + ' is booked in for a <b>' + x.size + ' full groom ($' + PRICE[x.size] + ')</b> on <b>Sat 14 Dec at ' + x.time + '</b>. See you then!', { typingMs: 600 });
+    var dog = 'Bella';
+    var SCENES = [
+      async function (p) {
+        p.time('Thu 9:14 pm'); await p.wait(500);
+        await p.say('Hi Sarah, ' + dog + ' is booked in for a <b>medium full groom ($95)</b> on <b>Sat at 10:30am</b>. See you then!', { typingMs: 700 });
         await p.say('Need to change anything? Just tap below.', { chips: ['Reschedule', 'Add nail trim'] });
-      });
-      if (!row.dataset.booked) {
-        row.dataset.booked = '1';
-        row.innerHTML = '<span class="note" style="opacity:1">Booked. Now skip ahead to</span>' +
-          '<button class="link" type="button" data-ff="0" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">the day before</button>' +
-          '<button class="link" type="button" data-ff="1" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">pickup</button>' +
-          '<button class="link" type="button" data-ff="2" style="background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer">six weeks later</button>';
-      }
-    };
-    go.addEventListener('click', book);
-    ['dog', 'size', 'time'].forEach(function (k) { onPick(k, function () { if (row.dataset.booked) book(); }); });
-    var FF = [
-      async function (p, x) {
-        p.clear(); await p.wait(200);
-        await p.notify(salName(), x.dog + '’s groom is tomorrow at ' + x.time + '. Tap to confirm.');
-        p.time('Fri 10:00 am');
-        await p.say('Just a reminder that ' + x.dog + '’s groom is <b>tomorrow at ' + x.time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
-        await p.wait(1400); await p.reply('Confirm');
-        await p.say('Perfect, see you both tomorrow!', { typingMs: 600 });
       },
-      async function (p, x) {
-        p.clear(); p.time('Sat 12:40 pm');
-        await p.photo(PICKUP, x.dog + ' after the groom');
-        await p.say(x.dog + ' is all done and looking gorgeous. Ready for pickup whenever you are!', { typingMs: 600 });
+      async function (p) {
+        await p.notify(salName(), dog + '’s groom is tomorrow at 10:30am. Tap to confirm.');
+        p.time('Fri 10:00 am');
+        await p.say('Just a reminder that ' + dog + '’s groom is <b>tomorrow at 10:30am</b>.', { chips: ['Confirm', 'Reschedule'] });
+        await p.wait(1100); await p.reply('Confirm');
+        await p.say('Perfect, see you both tomorrow!', { typingMs: 500 });
+      },
+      async function (p) {
+        p.time('Sat 12:40 pm'); await p.wait(300);
+        await p.photo(PICKUP, dog + ' after the groom');
+        await p.say(dog + ' is all done and looking gorgeous. Ready for pickup whenever you are!', { typingMs: 600 });
         await p.reply('Amazing!! 😍');
       },
-      async function (p, x) {
-        p.clear(); await p.wait(200);
-        await p.notify(salName(), x.dog + ' is due for the next groom.');
+      async function (p) {
+        p.time('Sun 9:00 am'); await p.wait(300);
+        await p.say('Thanks for bringing ' + dog + ' in yesterday. If you have a minute, a quick Google review would mean a lot.', { chips: ['Leave a review'], typingMs: 700 });
+        await p.wait(1100); await p.reply('Done! 5 stars ⭐');
+        await p.say('You’re a star, thank you Sarah!', { typingMs: 500 });
+      },
+      async function (p) {
+        await p.notify(salName(), dog + ' is due for the next groom.');
         p.time('6 weeks later');
-        await p.say('Hi Sarah, it’s been 6 weeks, so ' + x.dog + ' is just about due. Same time on Saturday?', { chips: ['Yes please', 'Other times'] });
-        await p.wait(1500); await p.reply('Yes please');
-        await p.say('Done! ' + x.dog + ' is booked in.', { typingMs: 600 });
+        await p.say('Hi Sarah, it’s been 6 weeks, so ' + dog + ' is just about due. Same time on Saturday?', { chips: ['Yes please', 'Other times'] });
+        await p.wait(1200); await p.reply('Yes please');
+        await p.say('Done! ' + dog + ' is booked in.', { typingMs: 500 });
       }
     ];
-    row.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-ff]'); if (!b) return;
-      var x = c(); hp.run(function (p) { return FF[+b.dataset.ff](p, x); });
+    var items = moments.querySelectorAll('li'), cur = -1, timer = null, auto = !reduce;
+    var HOLD = 8200;
+    var show = function (i) {
+      cur = i;
+      items.forEach(function (li, k) { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
+      hp.run(async function (p) { p.clear(); await SCENES[i](p); });
+      clearTimeout(timer);
+      if (auto) timer = setTimeout(function () { show((cur + 1) % SCENES.length); }, HOLD);
+    };
+    moments.style.setProperty('--hold', HOLD + 'ms');
+    moments.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      show([].indexOf.call(items, b.parentNode));
     });
+    /* pause while the hero is off screen, so it isn't busy behind the rest of the page */
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (cur < 0) setTimeout(function () { show(0); }, 900); else if (auto && !timer) show(cur); }
+      else { clearTimeout(timer); timer = null; }
+    }, { threshold: 0.25 }).observe(moments);
   }
 
   /* ---------- example preview: a label that follows the cursor ---------- */
@@ -318,9 +318,11 @@
   var vs = $('vsRows');
   if (vs) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { vs.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(vs);
 
-  /* ---------- Meta ads, as a sentence ---------- */
+  /* ---------- Meta ads estimate ---------- */
   var adCalc = function () {
-    var b = parseInt(pickVal('budget').replace(/\D/g, ''), 10);
+    var r = $('adBudget'), b = +r.value;
+    $('adBudgetOut').textContent = '$' + b.toLocaleString('en-AU');
+    r.style.setProperty('--fill', ((b - r.min) / (r.max - r.min) * 100) + '%');
     var fmt = function (n) { return Math.round(n).toLocaleString('en-AU'); };
     var round = function (n) { var m = n > 10000 ? 1000 : n > 1000 ? 100 : 10; return Math.round(n / m) * m; };
     var imp = b / 12 * 1000, reach = imp / 2.2, clicks = imp * 0.015;
@@ -329,7 +331,7 @@
     $('adClicks').textContent = fmt(round(clicks));
     $('adBook').textContent = Math.max(1, Math.round(clicks * 0.02)) + ' to ' + Math.max(2, Math.round(clicks * 0.05));
   };
-  if ($('adImp')) { onPick('budget', adCalc); adCalc(); }
+  if ($('adBudget')) { $('adBudget').addEventListener('input', adCalc); adCalc(); }
 
   /* ---------- pricing: weekly or monthly ---------- */
   var bill = $('bill');
@@ -382,7 +384,15 @@
       }, i * 70);
     });
   };
-  if ($('ownList')) { onPick('own', ownSet); ownSet(pickVal('own')); }
+  if ($('ownList')) {
+    var seg = $('ownSeg');
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      seg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      ownSet(b.dataset.own);
+    });
+    ownSet(seg.querySelector('.on').dataset.own);
+  }
 
   /* ---------- before and after ---------- */
   var ba = $('ba'), baR = $('baRange'), old = document.querySelector('.old');

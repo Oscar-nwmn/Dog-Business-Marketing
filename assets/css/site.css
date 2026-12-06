@@ -1,8 +1,9 @@
 /* Newman Agency
    White paper, black ink, one red. Real photography carries the colour.
-   One typeface, Albert Sans, for headings and reading. The logo mark is a drawn SVG.
+   One typeface, Schibsted Grotesk, for headings and reading. The logo mark is a drawn SVG.
    Square corners on photos, no card grids, no badges, no icon lists. */
 
+@font-face{ font-family:'Schibsted Grotesk'; src:url('../fonts/schibsted-grotesk.woff2') format('woff2'); font-weight:400 900; font-style:normal; font-display:swap; }
 @font-face{ font-family:'Albert Sans'; src:url('../fonts/albert-sans.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
 @font-face{ font-family:'Young Serif'; src:url('../fonts/young-serif.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
 
@@ -15,8 +16,8 @@
   --forest:#173528;
   --red:#D2361F;
   --red-d:#B02A16;
-  --serif:'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sans:'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif:'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --max:1320px;
   --gutter:clamp(20px,4.5vw,64px);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -63,7 +64,7 @@ h3{ font-family:var(--serif); font-weight:500; font-size:1.6rem; line-height:1.1
 .link{ font-weight:600; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:6px; text-decoration-color:var(--red); }
 .link:hover{ color:var(--red); }
 
-/* serif-era tuning, now harmless: these elements all use Albert Sans */
+/* serif-era tuning, now harmless: these elements all use one grotesk */
 h2, .h2, h3, .intro h1, .intro h2, .hero h1, .letter-text, .sentence, .idx-q .t, .rv-big, .rv-item p, .style-btn, .plan-name, .plan-price b, .setup .price, .vs-row .amt, .big-num, .foot-say, .story-step h3, .brand span{ font-optical-sizing:none; font-variation-settings:'opsz' 22; }
 .hero h1, .rv-big, .plan-price b, .contact h2{ font-variation-settings:'opsz' 34; }
 
@@ -593,7 +594,7 @@ input[type=range]::-moz-range-thumb{ width:22px; height:22px; border:0; border-r
 
 
 /* =========================================================
-   Round 6: one typeface (Albert Sans) for headings and text.
+   Round 6: one typeface (Schibsted Grotesk) for headings and text.
    Headings are set firm and tight, at sizes you read, not posters.
    ========================================================= */
 h2, .h2, .intro h1, .intro h2{ font-weight:650; letter-spacing:-0.032em; line-height:1.04; font-size:clamp(2rem,3.4vw,3rem); }
@@ -733,3 +734,69 @@ h3{ font-weight:650; letter-spacing:-0.02em; }
 .run-costs p{ font-size:1.05rem; max-width:62ch; }
 @media (max-width:760px){ .run-costs{ grid-template-columns:1fr; } }
 .hero-who{ margin-top:16px; font-size:1.02rem; opacity:.92; opacity:0; animation:fadeIn 1s .6s var(--out) forwards; }
+
+
+/* =========================================================
+   Round 7: Schibsted Grotesk, and a hero told as five moments.
+   ========================================================= */
+h2, .h2, .intro h1, .intro h2{ font-weight:700; letter-spacing:-0.028em; line-height:1.02; }
+h3, .idx-q .t, .story-step h3, .steps h3, .ads h3{ font-weight:700; letter-spacing:-0.02em; }
+.letter-text{ letter-spacing:-0.012em; font-weight:400; }
+.letter-text p:first-child{ font-weight:700; }
+.sentence{ font-weight:500; letter-spacing:-0.018em; }
+.brand span{ font-weight:800; letter-spacing:-0.03em; }
+
+.hero{ min-height:max(100svh, 760px); }
+.hero-photo::after{ background:linear-gradient(90deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.32) 48%, rgba(0,0,0,.08) 78%), linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.2) 32%, transparent 55%); }
+.hero-inner{ grid-template-columns:minmax(0,1fr) auto; grid-template-rows:1fr auto; align-items:end; padding:clamp(100px,13svh,130px) var(--gutter) 0; gap:clamp(28px,4svh,48px) 60px; }
+.hero h1{ font-weight:800; letter-spacing:-0.045em; line-height:.94; font-size:clamp(3rem,min(5.4vw,8.6svh),5.6rem); max-width:none; }
+.hero h1 .ln{ padding-bottom:.08em; }
+.hero-lede{ font-size:clamp(1.1rem,1.35vw,1.28rem); max-width:38ch; margin-top:28px; color:rgba(255,255,255,.9); }
+.hero-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:16px 30px; margin-top:36px; opacity:0; animation:fadeIn 1s .7s var(--out) forwards; }
+.hero-text{ color:#fff; text-decoration:none; font-weight:600; font-size:1.05rem; padding-bottom:4px; background:linear-gradient(#fff,#fff) 0 100% / 100% 1.5px no-repeat; transition:color .2s ease, background-size .35s var(--ease); }
+.hero-text span{ font-weight:400; opacity:.75; margin-left:6px; font-variant-numeric:tabular-nums; }
+.hero-text:hover{ color:#FFB4A6; background-image:linear-gradient(#FFB4A6,#FFB4A6); }
+.hero-who{ margin-top:26px; font-size:.98rem; color:rgba(255,255,255,.78); opacity:0; animation:fadeIn 1s .85s var(--out) forwards; }
+.hero-phone{ align-self:end; }
+.hero-phone .phone{ width:clamp(240px,30svh,290px); }
+
+/* the five moments: a strip across the foot of the photo */
+.moments{ grid-column:1 / -1; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); box-shadow:inset 0 1px 0 rgba(255,255,255,.28); opacity:0; animation:fadeIn 1s 1.1s var(--out) forwards; }
+.moments li{ position:relative; }
+.moments li + li{ box-shadow:inset 1px 0 0 rgba(255,255,255,.14); }
+.moments button{ display:block; width:100%; height:100%; text-align:left; background:none; border:0; color:#fff; cursor:pointer; padding:22px 22px 30px; transition:background .3s ease; }
+.moments li:first-child button{ padding-left:0; }
+.moments time{ display:block; font-size:.88rem; color:rgba(255,255,255,.6); transition:color .3s ease; }
+.moments b{ display:block; margin-top:6px; font-weight:600; font-size:1.02rem; line-height:1.25; letter-spacing:-0.01em; color:rgba(255,255,255,.6); transition:color .3s ease; }
+.moments li::before{ content:''; position:absolute; left:0; right:0; top:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:0 50%; }
+.moments li.done::before{ transform:scaleX(1); background:rgba(255,255,255,.5); }
+.moments li.on::before{ animation:fill var(--hold,8s) linear forwards; }
+.moments li.on time{ color:#FFB4A6; }
+.moments li.on b, .moments button:hover b{ color:#fff; }
+.moments button:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
+@keyframes fill{ to{ transform:scaleX(1); } }
+@media (prefers-reduced-motion:reduce){ .moments li.on::before{ animation:none; transform:scaleX(1); } }
+
+@media (max-width:980px){
+  .hero-inner{ grid-template-columns:1fr; grid-template-rows:auto; padding-top:120px; }
+  .hero-phone{ justify-self:center; }
+  .moments{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(var(--gutter) * -1); padding:0 var(--gutter); scrollbar-width:none; }
+  .moments::-webkit-scrollbar{ display:none; }
+  .moments li{ flex:0 0 56%; scroll-snap-align:start; }
+  .moments li:first-child button{ padding-left:0; }
+}
+@media (max-width:560px){ .moments li{ flex-basis:72%; } .hero h1{ font-size:10.2vw; } }
+
+/* ownership and ads: plain controls instead of tap-a-word sentences */
+.seg{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-top:34px; padding:5px; border-radius:12px; background:rgba(255,255,255,.1); }
+.seg button{ border:0; background:none; color:#fff; font-size:1rem; font-weight:600; padding:12px 18px; border-radius:8px; cursor:pointer; transition:background .25s ease, color .25s ease; }
+.seg button:hover{ background:rgba(255,255,255,.12); }
+.seg button.on{ background:#fff; color:var(--forest); }
+.own-q{ margin-top:40px; font-size:1.15rem; font-weight:600; }
+.own-q + .seg{ margin-top:14px; }
+.ad-range{ margin-bottom:30px; }
+.ad-range .range-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; }
+.ad-range output{ font-size:1.6rem; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.ad-range input[type=range]{ width:100%; -webkit-appearance:none; appearance:none; height:4px; border-radius:4px; background:linear-gradient(90deg,var(--red) 0%,var(--red) var(--fill,20%),#E4E2DC var(--fill,20%)); outline:none; }
+.ad-range input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px #000, 0 4px 10px rgba(0,0,0,.15); cursor:grab; }
+.ad-range input[type=range]::-moz-range-thumb{ width:26px; height:26px; border-radius:50%; border:0; background:#fff; box-shadow:0 0 0 2px #000; cursor:grab; }
