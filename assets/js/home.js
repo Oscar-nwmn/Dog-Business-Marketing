@@ -42,19 +42,77 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   window.addEventListener('resize', closeMenu);
 
+
+  /* ---------- your salon's name, everywhere ----------
+     Typed into "Now see it with your name on it". Kept for this visit only. */
+  var SAL = { name: '', suburb: '' };
+  try { var st0 = JSON.parse(sessionStorage.getItem('na-salon') || 'null'); if (st0) SAL = st0; } catch (e) {}
+  var salName = function () { return SAL.name || 'Paws & Co'; };
+  var poss = function (n) { return /s$/i.test(n) ? n + '’' : n + '’s'; };
+  var slug = function () { return (SAL.name || 'Paws and Co').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '') + '.com.au'; };
+  var initials = function () {
+    if (!SAL.name) return 'P&C';
+    var w = SAL.name.replace(/&/g, ' ').split(/\s+/).filter(Boolean);
+    return (w.length > 1 ? w[0][0] + w[1][0] : SAL.name.slice(0, 2)).toUpperCase();
+  };
+  var demoUrl = function () {
+    if (!SAL.name) return 'demo/index.html';
+    return 'demo/index.html?salon=' + encodeURIComponent(SAL.name) + (SAL.suburb ? '&suburb=' + encodeURIComponent(SAL.suburb) : '');
+  };
+  var renameFrame = function (f) {
+    try { if (f && f.contentWindow && f.contentWindow.renameSalon) f.contentWindow.renameSalon(SAL.name, SAL.suburb); } catch (e) {}
+  };
+  var applySalon = function () {
+    var n = salName(), named = !!SAL.name;
+    document.querySelectorAll('[data-salon-name]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('[data-salon-init]').forEach(function (el) { el.textContent = initials(); });
+    document.querySelectorAll('.phone-name').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('.phone-avatar').forEach(function (el) { el.textContent = initials(); });
+    var url = $('salUrl'); if (url) url.innerHTML = '<b>' + slug().replace('.com.au', '') + '</b>.com.au';
+    var oy = $('openYoursText'); if (oy) oy.textContent = named ? 'Open ' + poss(n) + ' website' : 'Open the full example site';
+    document.querySelectorAll('[data-salon-link]').forEach(function (el) { el.href = demoUrl(); });
+    var fx = $('floatEx'); if (fx && named) fx.lastChild.nodeValue = ' See ' + poss(n) + ' website';
+    var ch = $('contactH'); if (ch) ch.textContent = named ? 'Let’s get ' + n + ' booked solid.' : 'First time? Send Oscar a text.';
+    var body = named ? 'Hi Oscar, I run ' + n + (SAL.suburb ? ' in ' + SAL.suburb : '') + ' and I’d love a website like the example.' : 'Hi Oscar, I run a grooming salon and I’m interested in a website.';
+    document.querySelectorAll('[data-salon-sms]').forEach(function (el) { el.href = 'sms:' + CONTACT.phoneDigits + '?&body=' + encodeURIComponent(body); });
+    var sl = $('spLogo'); if (sl && named) sl.textContent = n;
+    renameFrame($('exFrame')); renameFrame($('baFrame'));
+  };
+  ['exFrame', 'baFrame'].forEach(function (id) { var f = $(id); if (f) f.addEventListener('load', function () { renameFrame(f); }); });
+  var sn = $('salName'), ss = $('salSub');
+  if (sn) {
+    sn.value = SAL.name || ''; ss.value = SAL.suburb || '';
+    var typed = function () {
+      SAL = { name: sn.value.trim(), suburb: ss.value.trim() };
+      try { sessionStorage.setItem('na-salon', JSON.stringify(SAL)); } catch (e) {}
+      applySalon();
+    };
+    var cv = document.createElement('canvas').getContext('2d');
+    var fit = function (el) {
+      var cs = getComputedStyle(el); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      el.style.width = Math.ceil(Math.max(cv.measureText(el.value || el.placeholder).width, 40) + 8) + 'px';
+    };
+    var fitBoth = function () { fit(sn); fit(ss); };
+    sn.addEventListener('input', function () { fit(sn); typed(); }); ss.addEventListener('input', function () { fit(ss); typed(); });
+    fitBoth(); window.addEventListener('resize', fitBoth);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBoth);
+    sn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ss.focus(); } });
+    ss.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ss.blur(); } });
+  }
+
   /* ---------- nav turns solid after the hero ---------- */
   var nav = $('nav'), hero = $('hero');
 
   /* ---------- hero: book a groom yourself ---------- */
   var heroHost = $('heroPhone');
   if (heroHost && window.Phone) {
-    var hp = Phone.mount(heroHost, { name: 'Paws & Co', initials: 'P&C' });
+    var hp = Phone.mount(heroHost, { name: salName(), initials: initials() });
     var PRICE = { small: 75, medium: 95, large: 120 };
     var row = $('tryRow'), go = $('tryGo');
     var c = function () { return { dog: pickVal('dog'), size: pickVal('size'), time: pickVal('time') }; };
     hp.run(async function (p) {
       p.time('Thu 9:14 pm'); await p.wait(1400);
-      await p.say('Hi Sarah! Bella is due for a groom. Book any time at pawsandco.com.au', { typingMs: 600 });
+      await p.say('Hi Sarah! Bella is due for a groom. Book any time at ' + slug(), { typingMs: 600 });
     });
     var book = function () {
       var x = c();
@@ -76,7 +134,7 @@
     var FF = [
       async function (p, x) {
         p.clear(); await p.wait(200);
-        await p.notify('Paws & Co', x.dog + '’s groom is tomorrow at ' + x.time + '. Tap to confirm.');
+        await p.notify(salName(), x.dog + '’s groom is tomorrow at ' + x.time + '. Tap to confirm.');
         p.time('Fri 10:00 am');
         await p.say('Just a reminder that ' + x.dog + '’s groom is <b>tomorrow at ' + x.time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
         await p.wait(1400); await p.reply('Confirm');
@@ -90,7 +148,7 @@
       },
       async function (p, x) {
         p.clear(); await p.wait(200);
-        await p.notify('Paws & Co', x.dog + ' is due for the next groom.');
+        await p.notify(salName(), x.dog + ' is due for the next groom.');
         p.time('6 weeks later');
         await p.say('Hi Sarah, it’s been 6 weeks, so ' + x.dog + ' is just about due. Same time on Saturday?', { chips: ['Yes please', 'Other times'] });
         await p.wait(1500); await p.reply('Yes please');
@@ -126,7 +184,7 @@
   var phoneHost = $('storyPhone');
   var steps = Array.prototype.slice.call(document.querySelectorAll('.story-step'));
   if (phoneHost && steps.length && window.Phone) {
-    var phone = Phone.mount(phoneHost, { name: 'Paws & Co', initials: 'P&C' });
+    var phone = Phone.mount(phoneHost, { name: salName(), initials: initials() });
     var current = -1;
     var scripts = [
       async function (p) {
@@ -136,7 +194,7 @@
       },
       async function (p) {
         p.clear(); await p.wait(300);
-        await p.notify('Paws & Co', 'Bella’s groom is tomorrow at 10:30am. Tap to confirm.');
+        await p.notify(salName(), 'Bella’s groom is tomorrow at 10:30am. Tap to confirm.');
         p.time('Fri 10:00 am');
         await p.say('Hi Sarah, just a reminder that Bella’s groom is <b>tomorrow at 10:30am</b>.', { chips: ['Confirm', 'Reschedule'] });
         await p.wait(2000); await p.reply('Confirm');
@@ -156,7 +214,7 @@
       },
       async function (p) {
         p.clear(); await p.wait(300);
-        await p.notify('Paws & Co', 'Bella is due for her next groom. Same time as last visit?');
+        await p.notify(salName(), 'Bella is due for her next groom. Same time as last visit?');
         p.time('6 weeks later');
         await p.say('Hi Sarah, it’s been 6 weeks since Bella’s last groom, so she’s just about due. Want her usual Saturday morning?', { chips: ['Sat 25 Jan, 10:30am', 'See other times'] });
         await p.wait(1800); await p.reply('Sat 25 Jan, 10:30am');
@@ -200,7 +258,7 @@
       $('rvCount').textContent = count; $('rvNum').textContent = n.toFixed(1);
       setTimeout(function () {
         var rp = document.createElement('div'); rp.className = 'reply';
-        rp.innerHTML = '<b>Paws &amp; Co replied:</b> ' + r[2];
+        rp.innerHTML = '<b>' + salName().replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' replied:</b> ' + r[2];
         el.appendChild(rp);
       }, 1400);
     };
@@ -277,7 +335,7 @@
       sp.style.setProperty('--c1', s.c1); sp.style.setProperty('--c2', s.c2);
       sp.style.setProperty('--bgc', s.bg); sp.style.setProperty('--rad', s.rad);
       sp.style.setProperty('--hfont', s.font);
-      $('spLogo').innerHTML = s.logo; $('spHead').textContent = s.head;
+      if (SAL.name) $('spLogo').textContent = SAL.name; else $('spLogo').innerHTML = s.logo; $('spHead').textContent = s.head;
       $('spImg').src = 'https://images.unsplash.com/' + s.img + '?auto=format&fit=crop&w=600&q=75';
     });
   });
@@ -360,13 +418,58 @@
   };
   if ($('ownList')) { onPick('own', ownSet); ownSet(pickVal('own')); }
 
+
+  /* ---------- before and after ---------- */
+  var ba = $('ba'), baR = $('baRange'), old = document.querySelector('.old');
+  var scaleOld = function () { if (old) old.style.transform = 'scale(' + (old.parentNode.clientWidth / 1280) + ')'; };
+  scaleOld(); window.addEventListener('resize', scaleOld);
+  if (ba && baR) {
+    var setX = function (v) { ba.style.setProperty('--x', v + '%'); };
+    baR.addEventListener('input', function () { setX(baR.value); });
+    baR.addEventListener('pointerdown', function () { ba.classList.add('drag'); hinted = true; });
+    window.addEventListener('pointerup', function () { ba.classList.remove('drag'); });
+    var hinted = false;
+    if (!reduce) new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting || hinted) return; o.disconnect(); hinted = true;
+      var keys = [[0, 50], [700, 74], [1500, 30], [2300, 50]], t0 = null;
+      var ease = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+      var run = function (ts) {
+        if (!t0) t0 = ts; var t = ts - t0, i = 1;
+        while (i < keys.length - 1 && t > keys[i][0]) i++;
+        var a = keys[i - 1], b = keys[i], k = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0])));
+        var v = a[1] + (b[1] - a[1]) * ease(k); setX(v); baR.value = v;
+        if (t < keys[keys.length - 1][0] && !ba.classList.contains('drag')) requestAnimationFrame(run);
+      };
+      setTimeout(function () { requestAnimationFrame(run); }, 400);
+    }, { threshold: 0.6 }).observe(ba);
+  }
+
+  /* ---------- how it works: the line fills as you scroll ---------- */
+  var steps = $('steps');
+  if (steps) {
+    var lis = steps.querySelectorAll('li');
+    var stepTick = function () {
+      var r = steps.getBoundingClientRect(), vh = window.innerHeight;
+      var vertical = getComputedStyle(steps).gridTemplateColumns.split(' ').length === 1;
+      var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.15)));
+      steps.style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      lis.forEach(function (li) {
+        var at = vertical ? li.offsetTop / steps.clientHeight : li.offsetLeft / steps.clientWidth;
+        li.classList.toggle('done', p >= at - 0.001);
+      });
+    };
+    window.addEventListener('scroll', stepTick, { passive: true }); window.addEventListener('resize', stepTick); stepTick();
+  }
+
   /* ---------- nav and floating example link ---------- */
   var fx = $('floatEx'), ex = $('example');
   var vis = { hero: true, ex: false };
   var update = function () {
     if (fx) fx.classList.toggle('show', !vis.hero && !vis.ex);
+    var mb = $('mbar'); if (mb) mb.classList.toggle('show', !vis.hero);
     if (nav) nav.classList.toggle('solid', !vis.hero);
   };
   if (hero) new IntersectionObserver(function (es) { vis.hero = es[0].isIntersecting; update(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   if (ex) new IntersectionObserver(function (es) { vis.ex = es[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(ex);
+  applySalon();
 })();

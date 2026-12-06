@@ -4,6 +4,46 @@
    Nothing is sent or stored. Exposes window.Paws for the guide and owner admin. */
 (function () {
   var EMBED = document.documentElement.classList.contains('embed');
+
+  /* ---------- your salon's name on it ----------
+     The agency homepage passes ?salon=&suburb= (or keeps them for the visit),
+     and the live preview there calls window.renameSalon as the owner types. */
+  var SAL = { name: 'Paws & Co', suburb: 'Sydney' };
+  var initialsOf = function (n) {
+    if (n === 'Paws & Co') return 'P&C';
+    var w = n.replace(/&/g, ' ').split(/\s+/).filter(Boolean);
+    return (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0, 2)).toUpperCase();
+  };
+  /* wrap every "Paws & Co" in the page once, so renaming only ever touches those words */
+  var tagged = false;
+  var tagSalon = function () {
+    tagged = true;
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, hits = [];
+    while ((n = tw.nextNode())) if (n.nodeValue.indexOf('Paws & Co') > -1 && !(n.parentNode.closest && n.parentNode.closest('[data-salon]'))) hits.push(n);
+    hits.forEach(function (node) {
+      var parts = node.nodeValue.split('Paws & Co'), frag = document.createDocumentFragment();
+      parts.forEach(function (t, i) {
+        if (t) frag.appendChild(document.createTextNode(t));
+        if (i < parts.length - 1) { var sp = document.createElement('span'); sp.setAttribute('data-salon', ''); sp.textContent = 'Paws & Co'; frag.appendChild(sp); }
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  };
+  window.renameSalon = function (name, suburb) {
+    if (!tagged) tagSalon();
+    name = (name || '').trim().slice(0, 32) || 'Paws & Co';
+    suburb = (suburb || '').trim().slice(0, 28) || 'Sydney';
+    document.querySelectorAll('[data-salon], .phone-name').forEach(function (el) { el.textContent = name; });
+    document.querySelectorAll('[data-suburb]').forEach(function (el) { el.textContent = suburb; });
+    document.querySelectorAll('.phone-avatar, .own-head i').forEach(function (el) { el.textContent = initialsOf(name); });
+    document.title = name + ' | Dog grooming in ' + suburb;
+    SAL.name = name; SAL.suburb = suburb;
+  };
+  var startSalon = (function () {
+    var q = new URLSearchParams(location.search), n = q.get('salon'), sb = q.get('suburb');
+    if (!n) { try { var st = JSON.parse(sessionStorage.getItem('na-salon') || 'null'); if (st) { n = st.name; sb = st.suburb; } } catch (e) {} }
+    return n ? { name: n, suburb: sb } : null;
+  })();
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -98,7 +138,7 @@
 
   /* ---------- phone ---------- */
   var phoneHost = $('#bookPhone');
-  var phone = Phone.mount(phoneHost, { name: 'Paws & Co', initials: 'P&C' });
+  var phone = Phone.mount(phoneHost, { name: SAL.name, initials: 'P&C' });
   function emptyPhone() {
     phone.stop();
     $('.phone-thread', phoneHost).innerHTML = '<div class="phone-empty"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M7 17l-3 3V6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2z" stroke="#A08A82" stroke-width="1.6" stroke-linejoin="round"/></svg>No messages yet.<br>Book a groom to see what you’d receive.</div>';
@@ -285,7 +325,7 @@
       p.clear(); p.time('Just now');
       await p.say('Hi ' + owner + ', ' + dog + ' is booked in for a <b>' + esc(svc) + '</b> on <b>' + when + '</b>. See you then! 🐾');
       await p.wait(2600);
-      await p.notify('Paws & Co', 'Reminder: ' + dogRaw + '’s groom is tomorrow at ' + time + '.');
+      await p.notify(SAL.name, 'Reminder: ' + dogRaw + '’s groom is tomorrow at ' + time + '.');
       p.time(short(dayBefore) + ', 10:00 am');
       await p.say('Hi ' + owner + ', just a reminder ' + dog + '’s groom is <b>tomorrow at ' + time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
       await p.wait(1400); await p.reply('Confirm');
@@ -298,7 +338,7 @@
       p.time(short(appt) + ', an hour later');
       await p.say('Thanks for bringing ' + dog + ' in today! How did we go? Tap to leave a quick Google review.', { chips: ['Leave a review'] });
       await p.wait(2400);
-      await p.notify('Paws & Co', dogRaw + ' is due for a groom. Same time as last visit?');
+      await p.notify(SAL.name, dogRaw + ' is due for a groom. Same time as last visit?');
       p.time(weeks + ' weeks later');
       await p.say('Hi ' + owner + ', it’s been ' + weeks + ' weeks since ' + dog + '’s last groom, so ' + dog + ' is just about due. Want the same time?', { chips: ['Book it', 'Other times'] });
       $('#phoneCap').textContent = 'That’s every automatic text, from booking to rebooking.';
@@ -327,7 +367,7 @@
     });
   }
   [$('#hdrPhone'), $('#callBtn')].forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); missedCall(); toast('Calling Paws & Co... no answer, they’re mid-groom'); });
+    el.addEventListener('click', function (e) { e.preventDefault(); missedCall(); toast('Calling ' + SAL.name + '... no answer, they’re mid-groom'); });
   });
 
   /* ---------- loyalty card ---------- */
@@ -398,6 +438,8 @@
     },
     setBrand: function (c) { document.documentElement.style.setProperty('--cta', c); },
     setHoliday: function (on) { $('#holiday').classList.toggle('show', on); },
-    goBooking: function () { $('#book').scrollIntoView({ behavior: 'smooth' }); }
+    goBooking: function () { $('#book').scrollIntoView({ behavior: 'smooth' }); },
+    salon: function () { return SAL.name; }
   };
+  if (startSalon) window.renameSalon(startSalon.name, startSalon.suburb);
 })();

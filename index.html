@@ -24,14 +24,14 @@
   <div class="nav-inner">
     <a href="#top" class="brand" aria-label="Newman Agency home"><svg><use href="#mark-s"/></svg><span>Newman</span></a>
     <ul class="nav-links">
-      <li><a href="#example">Example</a></li>
+      <li><a href="#example">Make it yours</a></li>
       <li><a href="#included">What's included</a></li>
       <li><a href="#admin">Your admin</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#ownership">Ownership</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="nav-cta" href="demo/index.html">See the example</a>
+    <a class="nav-cta" href="demo/index.html" data-salon-link>See the example</a>
   </div>
 </nav>
 
@@ -51,6 +51,7 @@
             <span class="note">Then watch the phone.</span>
           </div>
         </div>
+        <a class="hero-yours" href="#example">Or see it with your salon's name on it <svg class="arrow"><use href="#arrow"/></svg></a>
       </div>
       <div class="hero-phone"><div id="heroPhone"></div></div>
     </div>
@@ -75,25 +76,61 @@
     <img src="https://images.unsplash.com/photo-1594592237655-9f7e51330b93?auto=format&fit=crop&w=1000&q=80" alt="">
   </div>
 
-  <!-- EXAMPLE -->
+  <!-- BEFORE AND AFTER -->
+  <section id="before" class="ba-sec">
+    <div class="wrap">
+      <div class="ba-head">
+        <h2>Most salon websites stop at a phone number.</h2>
+        <p class="body">Drag across to see the difference between a typical salon site and one that actually takes bookings.</p>
+      </div>
+      <div class="ba" id="ba" style="--x:50%">
+        <div class="ba-after"><div class="browser-view" data-scale><iframe id="baFrame" src="demo/index.html?embed=1" title="A Newman Agency salon website" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+        <div class="ba-before" aria-hidden="true"><div class="old" data-scale-old>
+          <div class="old-top"><div class="old-logo" data-salon-name>Paws &amp; Co</div><div class="old-tag">Dog Grooming ~ Bathing ~ Clipping</div></div>
+          <div class="old-nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Gallery</u> | <u>Contact Us</u></div>
+          <div class="old-body">
+            <div class="old-main">
+              <h3>Welcome to our website!!</h3>
+              <p>We are a family run dog grooming business. We groom all breeds big and small. Please see our services page for more information about what we offer.</p>
+              <p class="old-call">TO BOOK PLEASE CALL<br>02 5550 1234<br><small>Mon to Fri 9am to 5pm only</small></p>
+              <p>Prices vary depending on size and coat. Please call for a quote.</p>
+              <p class="old-fb"><u>Like us on Facebook!</u></p>
+            </div>
+            <div class="old-side">
+              <div class="old-img"></div>
+              <p><b>NEWS:</b> We will be closed over the Christmas break 2019.</p>
+              <p class="old-count">You are visitor no. <span>004211</span></p>
+            </div>
+          </div>
+          <div class="old-foot">Copyright 2016 &middot; All rights reserved &middot; Site best viewed in Internet Explorer</div>
+        </div></div>
+        <span class="ba-label l">A typical salon site</span><span class="ba-label r">With Newman</span>
+        <div class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Compare the two websites">
+      </div>
+      <div class="ba-list">
+        <p><s>Call to book, 9 to 5 only</s><span>Booked online at 9pm, while you're at home</span></p>
+        <p><s>Prices: please call for a quote</s><span>Every price shown by dog size</span></p>
+        <p><s>Christmas notice from 2019</s><span>Updated from your phone in seconds</span></p>
+        <p><s>No idea who's coming in tomorrow</s><span>Reminders sent, every client confirmed</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE, MADE YOURS -->
   <section id="example">
     <div class="wrap">
-      <div class="show-head">
-        <div>
-          <h2>Click around a real one.</h2>
-          <p class="body">Paws &amp; Co is a pretend salon with a real, working website. Book a groom, open the owner's admin, and tap the dark markers to see how each part works.</p>
-        </div>
-        <a class="btn btn-ink magnetic" href="demo/index.html">Open Paws &amp; Co <svg class="arrow"><use href="#arrow"/></svg></a>
-      </div>
-      <a class="show-frame" id="showFrame" href="demo/index.html" aria-label="Open the Paws and Co example site">
-        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">pawsandco.com.au</span></div>
-        <div class="browser-view" data-scale><iframe src="demo/index.html?embed=1" title="Paws &amp; Co example website" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <span class="cursor-tag" id="cursorTag">Open the<br>example</span>
+      <h2>Now see it with your name on it.</h2>
+      <p class="yours-line">My salon is called <span class="fill-wrap"><input class="fill" id="salName" type="text" placeholder="your salon name" maxlength="32" autocomplete="organization" aria-label="Your salon name" spellcheck="false"></span> in <span class="fill-wrap"><input class="fill fill-sm" id="salSub" type="text" placeholder="your suburb" maxlength="28" aria-label="Your suburb" spellcheck="false"></span>.</p>
+      <p class="yours-note">Type it in and the example site below turns into yours as you go. Nothing is saved or sent anywhere.</p>
+      <a class="show-frame" id="showFrame" href="demo/index.html" aria-label="Open the example site">
+        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="salUrl">pawsandco.com.au</span></div>
+        <div class="browser-view" data-scale><iframe id="exFrame" src="demo/index.html?embed=1" title="Example salon website" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+        <span class="cursor-tag" id="cursorTag">Open the<br>full site</span>
       </a>
-      <div class="show-strip">
-        <p><b>Designed from scratch.</b> Paws &amp; Co is one style. Yours is built around your brand, your photos and your prices.</p>
-        <p><b>Everything works.</b> Booking, gift cards, the gallery, reviews and the owner's admin are all live.</p>
-        <p><b>It explains itself.</b> Each feature has a marker that shows what it does for you and your clients.</p>
+      <div class="show-foot">
+        <a class="btn btn-ink btn-lg magnetic" id="openYours" href="demo/index.html"><span id="openYoursText">Open the full example site</span> <svg class="arrow"><use href="#arrow"/></svg></a>
+        <p>Book a groom, open the owner's admin, and tap the dark markers to see how each part works. Every site is designed from scratch, so yours will be built around your brand, not this one.</p>
       </div>
     </div>
   </section>
@@ -202,7 +239,7 @@
 
       <div class="admin">
         <aside class="admin-side" role="tablist">
-          <div class="admin-brand"><i>P&amp;C</i>Paws &amp; Co</div>
+          <div class="admin-brand"><i data-salon-init>P&amp;C</i><span data-salon-name>Paws &amp; Co</span></div>
           <button class="admin-tab on" data-view="today"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>Bookings<span class="count">6</span></button>
           <button class="admin-tab" data-view="clients"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 010 7M21 20c0-2.6-1.6-4.8-4-5.6" stroke="currentColor" stroke-width="1.6"/></svg>Clients and dogs</button>
           <button class="admin-tab" data-view="payments"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="1.6"/></svg>Payments</button>
@@ -335,6 +372,20 @@
     </div>
   </section>
 
+  <!-- HOW IT WORKS -->
+  <section class="how-sec" id="how">
+    <div class="wrap">
+      <h2>From your first text to fully booked in about two weeks.</h2>
+      <p class="body">No meetings in an office, no tech jargon, nothing for you to set up. You keep grooming while it gets built.</p>
+      <ol class="steps" id="steps">
+        <li><span class="when">Day 1</span><h3>You send a text.</h3><p>Tell me a little about your salon. We have a quick chat on the phone at a time that suits you.</p></li>
+        <li><span class="when">Week 1</span><h3>I design your site.</h3><p>Using your photos, services and prices. You see the first version within a week.</p></li>
+        <li><span class="when">Week 2</span><h3>You make it yours.</h3><p>Ask for as many changes as you like until it feels exactly right.</p></li>
+        <li><span class="when">Go live</span><h3>The bookings start.</h3><p>Booking and texts switch on, your domain points to it, and I walk you through your admin.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- PRICING -->
   <section id="pricing">
     <div class="wrap">
@@ -443,9 +494,9 @@
   <section id="contact">
     <div class="wrap contact">
       <div>
-        <h2>First time? Send Oscar a text.</h2>
+        <h2 id="contactH">First time? Send Oscar a text.</h2>
         <p class="body">Tell him a little about your salon and he'll organise a quick call at a time that suits you. No pressure.</p>
-        <a class="big-num" data-sms data-body="Hi Oscar, I run a grooming salon and I'm interested in a website." href="sms:0481XXXXXX"><span data-phone-text>0481 XXX XXX</span></a>
+        <a class="big-num" data-sms data-body="Hi Oscar, I run a grooming salon and I'm interested in a website." data-salon-sms href="sms:0481XXXXXX"><span data-phone-text>0481 XXX XXX</span></a>
       </div>
       <div class="c-list">
         <a data-tel href="tel:0481XXXXXX"><span><b>Rather talk?</b>Give Oscar a call</span><svg><use href="#arrow"/></svg></a>
@@ -486,10 +537,12 @@
   </div>
 </footer>
 
-<a class="float-ex" id="floatEx" href="demo/index.html">
+<a class="float-ex" id="floatEx" href="demo/index.html" data-salon-link>
   <span class="thumb"><img src="https://images.unsplash.com/photo-1709777571247-39ad71a2d86e?auto=format&fit=crop&w=120&q=60" alt=""></span>
   See the example site
 </a>
+
+<div class="mbar" id="mbar"><a data-sms data-salon-sms data-body="Hi Oscar, I run a grooming salon and I'm interested in a website." href="sms:0481XXXXXX">Text Oscar</a><a href="demo/index.html" class="ex" data-salon-link>See the example</a></div>
 
 <script src="assets/js/phone.js"></script>
 <script src="assets/js/site.js"></script>
