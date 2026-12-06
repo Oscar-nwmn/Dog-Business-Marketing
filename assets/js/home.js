@@ -5,43 +5,89 @@
   var PICKUP = 'https://images.unsplash.com/photo-1789847000008-207fd9e23ed5?auto=format&fit=crop&w=600&q=80';
   function $(id) { return document.getElementById(id); }
 
-  /* ---------- hero: slow photo parallax ---------- */
-  var hero = $('hero'), heroImg = $('heroPhoto');
-  if (heroImg && !reduce) {
-    var ticking = false;
-    var par = function () {
-      var r = heroImg.parentNode.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < window.innerHeight) {
-        var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-        heroImg.style.transform = 'translateY(' + (-p * 12).toFixed(2) + '%)';
-      }
-      ticking = false;
-    };
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
-    par();
+  /* ---------- hero stage: layers follow the pointer ---------- */
+  var hero = $('hero'), stage = $('stage'), sPhoto = $('stagePhoto'), sLayer = $('stageLayer');
+  if (stage && hover && !reduce) {
+    stage.addEventListener('mousemove', function (e) {
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      sPhoto.style.transform = 'translate(' + (-x * 22).toFixed(1) + 'px,' + (-y * 16).toFixed(1) + 'px) scale(1.03)';
+      sLayer.style.transform = 'translate(' + (x * 10).toFixed(1) + 'px,' + (y * 8).toFixed(1) + 'px)';
+    });
+    stage.addEventListener('mouseleave', function () { sPhoto.style.transform = ''; sLayer.style.transform = ''; });
   }
 
-  /* ---------- hero phone: a short looping conversation ---------- */
+  /* ---------- hero: book a groom yourself ---------- */
   var heroHost = $('heroPhone');
   if (heroHost && window.Phone) {
     var hp = Phone.mount(heroHost, { name: 'Paws & Co', initials: 'P&C' });
-    var loop = async function (p) {
-      while (true) {
-        p.clear();
-        p.time('Thu 9:14 pm');
-        await p.say('Hi Sarah, Bella is booked in for a <b>Full Groom</b> on <b>Sat at 10:30am</b>. See you then!', { typingMs: 700 });
-        await p.wait(1800);
-        p.time('Sat 12:40 pm');
-        await p.photo(PICKUP, 'Bella after her groom');
-        await p.say('Bella is all done and looking gorgeous!', { typingMs: 600 });
-        await p.reply('She looks amazing 😍');
-        await p.wait(5200);
-      }
+    var tryCard = $('try'), go = $('tryGo');
+    var pick = function (wrap) {
+      wrap.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || b.disabled) return;
+        wrap.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
     };
-    var started = false;
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting && !started) { started = true; hp.run(loop); }
-    }, { threshold: 0.2 }).observe(heroHost);
+    pick($('trySize')); pick($('tryTime')); pick($('tryFF'));
+    var chosen = function () {
+      var s = $('trySize').querySelector('.on'), t = $('tryTime').querySelector('.on');
+      var time = t.textContent; var h = parseInt(time, 10);
+      return { size: s.dataset.s, price: s.dataset.p, time: time + (h >= 8 && h < 12 ? 'am' : 'pm') };
+    };
+    hp.run(async function (p) {
+      p.time('Thu 9:14 pm');
+      await p.wait(600);
+      await p.say('Hi Sarah! Bella’s due for a groom. Book any time at pawsandco.com.au 🐾', { typingMs: 600 });
+    });
+    go.addEventListener('click', function () {
+      var c = chosen();
+      tryCard.classList.add('booked');
+      go.textContent = 'Booked! Try another time';
+      $('tryFF').querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      hp.run(async function (p) {
+        p.clear(); p.time('Thu 9:14 pm');
+        await p.say('Hi Sarah, Bella is booked in for a <b>' + c.size + ' full groom ($' + c.price + ')</b> on <b>Sat 14 Dec at ' + c.time + '</b>. See you then!', { typingMs: 650 });
+        await p.say('Need to change anything? Just tap below.', { chips: ['Reschedule', 'Add nail trim'] });
+      });
+    });
+    var FF = [
+      async function (p, c) {
+        p.clear(); await p.wait(200);
+        await p.notify('Paws & Co', 'Bella’s groom is tomorrow at ' + c.time + '. Tap to confirm.');
+        p.time('Fri 10:00 am');
+        await p.say('Just a reminder that Bella’s groom is <b>tomorrow at ' + c.time + '</b>.', { chips: ['Confirm', 'Reschedule'] });
+        await p.wait(1400); await p.reply('Confirm');
+        await p.say('Perfect, see you both tomorrow!', { typingMs: 600 });
+      },
+      async function (p) {
+        p.clear(); p.time('Sat 12:40 pm');
+        await p.photo(PICKUP, 'Bella after her groom');
+        await p.say('Bella is all done and looking gorgeous. Ready for pickup whenever you are!', { typingMs: 600 });
+        await p.reply('She looks amazing!! 😍');
+      },
+      async function (p) {
+        p.clear(); await p.wait(200);
+        await p.notify('Paws & Co', 'Bella is due for her next groom.');
+        p.time('6 weeks later');
+        await p.say('Hi Sarah, it’s been 6 weeks, so Bella is just about due. Same Saturday time as last visit?', { chips: ['Yes please', 'See other times'] });
+        await p.wait(1500); await p.reply('Yes please');
+        await p.say('Done! Bella is booked in. ✨', { typingMs: 600 });
+      }
+    ];
+    $('tryFF').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var c = chosen(); hp.run(function (p) { return FF[+b.dataset.ff](p, c); });
+    });
+  }
+
+  /* ---------- example preview: a label that follows the cursor ---------- */
+  var frame = $('showFrame'), tag = $('cursorTag');
+  if (frame && tag && hover) {
+    frame.addEventListener('mousemove', function (e) {
+      var r = frame.getBoundingClientRect();
+      tag.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      tag.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    });
   }
 
   /* ---------- included tabs ---------- */
@@ -202,9 +248,9 @@
   /* ---------- customisation preview ---------- */
   var STYLES = {
     sweet:   { c1: '#3B2A24', c2: '#F7DCD3', bg: '#FFF9F5', rad: '26px', font: "'Young Serif', Georgia, serif", logo: 'Paws &amp; Co', head: 'Fresh, fluffy and so loved.', img: 'photo-1709777571247-39ad71a2d86e' },
-    modern:  { c1: '#2F4A3F', c2: '#E3EBE5', bg: '#F7F9F6', rad: '12px', font: "'Plus Jakarta Sans Variable', sans-serif", logo: 'The Groom Room', head: 'Calm grooming, booked in a minute.', img: 'photo-1594592237655-9f7e51330b93' },
+    modern:  { c1: '#2F4A3F', c2: '#E3EBE5', bg: '#F7F9F6', rad: '12px', font: "'Schibsted Grotesk', sans-serif", logo: 'The Groom Room', head: 'Calm grooming, booked in a minute.', img: 'photo-1594592237655-9f7e51330b93' },
     luxe:    { c1: '#1C1C1C', c2: '#EFE7DA', bg: '#FBF8F3', rad: '2px', font: 'Didot, "Bodoni 72", Georgia, serif', logo: 'MAISON POOCH', head: 'The art of the perfect groom.', img: 'photo-1736196674354-b5e918a64644' },
-    coastal: { c1: '#24506A', c2: '#DCEBF2', bg: '#F6FAFB', rad: '40px', font: "'Plus Jakarta Sans Variable', sans-serif", logo: 'Salty Paws', head: 'Beach days need bath days.', img: 'photo-1611173622933-91942d394b04' }
+    coastal: { c1: '#24506A', c2: '#DCEBF2', bg: '#F6FAFB', rad: '40px', font: "'Schibsted Grotesk', sans-serif", logo: 'Salty Paws', head: 'Beach days need bath days.', img: 'photo-1611173622933-91942d394b04' }
   };
   var sp = $('sitePreview');
   document.querySelectorAll('.style-btn').forEach(function (b) {
@@ -283,8 +329,69 @@
     adCalc();
   }
 
+
+  /* ---------- pricing: weekly or monthly ---------- */
+  var bill = $('bill');
+  if (bill) {
+    var prices = document.querySelectorAll('.plan-price b');
+    var count = function (el, to) {
+      var from = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0, t0 = null;
+      if (reduce) { el.textContent = '$' + to; return; }
+      var tick = function (ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 600); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = '$' + Math.round(from + (to - from) * k);
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    bill.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var mode = b.dataset.bill;
+      bill.classList.toggle('month', mode === 'month');
+      bill.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      prices.forEach(function (el) {
+        count(el, +el.dataset[mode]);
+        var plan = el.closest('.plan');
+        plan.querySelector('[data-unit]').textContent = mode === 'month' ? 'a month' : 'a week';
+        var bl = plan.querySelector('.plan-billed');
+        bl.textContent = bl.getAttribute('data-billed-' + mode);
+      });
+    });
+  }
+
+  /* ---------- savings bars ---------- */
+  var rows = $('saveRows');
+  if (rows) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rows.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(rows);
+
+  /* ---------- ownership: what stays in each situation ---------- */
+  var ownPick = $('ownPick');
+  if (ownPick) {
+    var OWN = {
+      on: { t: 'While you’re on a plan', p: 'Your website, booking and every automatic message run in the background, and Oscar is a text away for any change.',
+            f: '<b>Nothing to buy on our side.</b> Your domain is paid by you, about $20 a year, and your hosting is free.', off: false, word: 'Running' },
+      stop: { t: 'If you stop paying', p: 'Give 30 days’ notice. Your website stays online as a standard site at no cost, with every page, photo, price and contact detail.',
+            f: '<b>Want booking and texts back later?</b> Just restart a plan and everything switches straight back on.', off: true, word: 'Switches off' },
+      close: { t: 'If Newman Agency ever closes', p: 'Your site stays live and fully yours. You get every file and login, and Newman Agency is no longer involved.',
+            f: '<b>Keep the automations running.</b> Ask about a one-off buyout: we move booking and texts into your own accounts and you pay those providers directly.', off: true, word: 'Switches off' }
+    };
+    ownPick.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      ownPick.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var o = OWN[b.dataset.own];
+      $('ownTitle').textContent = o.t; $('ownText').textContent = o.p; $('ownFoot').innerHTML = o.f;
+      $('ownList').querySelectorAll('li').forEach(function (li, i) {
+        if (li.hasAttribute('data-keep')) return;
+        setTimeout(function () {
+          li.classList.toggle('off', o.off);
+          li.querySelector('em').textContent = o.word;
+        }, i * 60);
+      });
+    });
+  }
+
   /* ---------- floating example button ---------- */
-  var fx = $('floatEx'), ex = $('example'), contact = $('contact');
+  var fx = $('floatEx'), ex = $('example');
   if (fx && hero) {
     var vis = { hero: true, ex: false };
     var update = function () { fx.classList.toggle('show', !vis.hero && !vis.ex); };
