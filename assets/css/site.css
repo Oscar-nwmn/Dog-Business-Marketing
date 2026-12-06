@@ -714,3 +714,22 @@ h3{ font-weight:650; letter-spacing:-0.02em; }
 .legal-body b{ font-weight:650; }
 .legal-body a{ color:var(--red); }
 .legal-contact{ margin-top:50px; padding:28px !important; background:var(--stone); border-radius:18px; }
+
+.copy-note{ position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); background:#000; color:#fff; padding:13px 18px; font-size:1rem; font-weight:500; z-index:90; opacity:0; visibility:hidden; transition:all .3s ease; max-width:calc(100vw - 32px); text-align:center; }
+.copy-note.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
+
+/* who you're dealing with */
+.trust{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px clamp(40px,6vw,110px); align-items:start; }
+@media (max-width:960px){ .trust{ grid-template-columns:1fr; } }
+.trust-me{ display:flex; gap:16px; align-items:center; margin-top:30px; }
+.trust-me svg{ width:64px; height:64px; flex:none; }
+.trust-me b{ display:block; font-weight:650; }
+.trust-list{ display:grid; grid-template-columns:1fr 1fr; gap:0 40px; box-shadow:inset 0 1px 0 #000; }
+@media (max-width:640px){ .trust-list{ grid-template-columns:1fr; } }
+.trust-list p{ padding:22px 0; box-shadow:inset 0 -1px 0 var(--rule); font-size:1.05rem; }
+.trust-list b{ display:block; font-weight:650; font-size:1.15rem; margin-bottom:4px; }
+.run-costs{ margin-top:14px; background:#fff; border-radius:20px; padding:clamp(22px,3vw,34px); display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px 40px; align-items:center; }
+.run-costs h3{ font-size:1.35rem; }
+.run-costs p{ font-size:1.05rem; max-width:62ch; }
+@media (max-width:760px){ .run-costs{ grid-template-columns:1fr; } }
+.hero-who{ margin-top:16px; font-size:1.02rem; opacity:.92; opacity:0; animation:fadeIn 1s .6s var(--out) forwards; }

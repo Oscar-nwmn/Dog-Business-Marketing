@@ -416,3 +416,21 @@ section{ padding:clamp(80px,10vw,140px) 0; position:relative; }
 html.embed .xbar, html.embed .mbar, html.embed .g-dot, html.embed .toast{ display:none !important; }
 html.embed .reveal{ opacity:1; transform:none; transition:none; }
 html.embed, html.embed body{ scroll-behavior:auto; }
+
+
+/* =========================================================
+   Calmer, more real-salon type: one friendly sans for headings
+   at sensible sizes, white background, simple photo frame.
+   ========================================================= */
+:root{ --bg:#FFFFFF; --bg-2:#FBF1EC; --serif:'Figtree', system-ui, sans-serif; }
+h1,h2,h3{ font-weight:700; letter-spacing:-0.025em; line-height:1.1; }
+h1{ font-size:clamp(2.3rem,3.8vw,3.3rem); max-width:15ch; }
+h2{ font-size:clamp(1.8rem,2.8vw,2.5rem); }
+h3{ font-size:clamp(1.15rem,1.5vw,1.35rem); }
+.logo, .footer .logo{ font-family:'Young Serif', Georgia, serif; font-weight:400; }
+.step-title{ font-weight:700; letter-spacing:-0.02em; }
+.svc-price b, .cs-top b, .rv-score .big, .gc-amt, .gc-top, .pin b, .lightbox p{ font-weight:700; letter-spacing:-0.02em; }
+.step-card .img::after{ font-weight:700; }
+.arch-frame{ border-radius:22px; aspect-ratio:4/5; box-shadow:none; }
+.hero .lede{ margin-top:18px; }
+.rating .faces{ display:none; }

@@ -34,7 +34,7 @@ html.guide-off .g-dot{ opacity:0; pointer-events:none; }
 .g-pop-head{ padding:20px 22px 0; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
 .g-kicker{ font-size:.78rem; font-weight:700; color:#B5705C; display:flex; align-items:center; gap:6px; }
 .g-kicker svg{ width:14px; height:14px; }
-.g-pop h4{ margin:6px 0 0; font-family:var(--serif); font-weight:400; font-size:1.45rem; line-height:1.12; letter-spacing:-0.01em; }
+.g-pop h4{ margin:6px 0 0; font-family:var(--serif); font-weight:700; font-size:1.45rem; line-height:1.12; letter-spacing:-0.01em; }
 .g-x{ width:32px; height:32px; border-radius:50%; border:0; background:var(--bg); cursor:pointer; display:grid; place-items:center; flex:none; font-size:1rem; color:var(--ink-2); }
 .g-x:hover{ background:var(--blush); }
 .g-pop-body{ padding:14px 22px 4px; display:grid; gap:12px; max-height:46vh; overflow:auto; }

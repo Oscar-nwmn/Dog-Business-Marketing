@@ -24,6 +24,24 @@ var CONTACT = {
     el.href = 'mailto:' + CONTACT.email + (s ? '?subject=' + encodeURIComponent(s) : '');
   });
 
+  /* Text and call links open the phone's Messages or Phone app. On a computer they
+     can't, so a click copies the number instead and says so. */
+  var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var note = function (msg) {
+    var t = document.getElementById('copyNote');
+    if (!t) { t = document.createElement('div'); t.id = 'copyNote'; t.className = 'copy-note'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="sms:"], a[href^="tel:"]');
+    if (!a || touch) return;
+    e.preventDefault();
+    var done = function () { note('Oscar\u2019s number ' + CONTACT.phoneDisplay + ' is copied. Text it from your phone.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CONTACT.phoneDisplay).then(done, function () { note('Text Oscar on ' + CONTACT.phoneDisplay); });
+    else note('Text Oscar on ' + CONTACT.phoneDisplay);
+  });
+
   /* the nav sits over the homepage photo; everywhere else it's solid */
   var nav = document.getElementById('nav');
   if (nav && !document.getElementById('hero')) nav.classList.add('solid');
