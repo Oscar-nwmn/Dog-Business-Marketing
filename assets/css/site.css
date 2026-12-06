@@ -1,6 +1,6 @@
 /* Newman Agency
    White paper, black ink, one red. Real photography carries the colour.
-   Bodoni Moda (the logo's typeface) for headings, Albert Sans for reading.
+   One typeface, Albert Sans, for headings and reading. The logo mark is a drawn SVG.
    Square corners on photos, no card grids, no badges, no icon lists. */
 
 @font-face{ font-family:'Albert Sans'; src:url('../fonts/albert-sans.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
@@ -63,7 +63,7 @@ h3{ font-family:var(--serif); font-weight:500; font-size:1.6rem; line-height:1.1
 .link{ font-weight:600; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:6px; text-decoration-color:var(--red); }
 .link:hover{ color:var(--red); }
 
-/* Bodoni's hairlines vanish at its display optical size, so fix it lower everywhere */
+/* serif-era tuning, now harmless: these elements all use Albert Sans */
 h2, .h2, h3, .intro h1, .intro h2, .hero h1, .letter-text, .sentence, .idx-q .t, .rv-big, .rv-item p, .style-btn, .plan-name, .plan-price b, .setup .price, .vs-row .amt, .big-num, .foot-say, .story-step h3, .brand span{ font-optical-sizing:none; font-variation-settings:'opsz' 22; }
 .hero h1, .rv-big, .plan-price b, .contact h2{ font-variation-settings:'opsz' 34; }
 
